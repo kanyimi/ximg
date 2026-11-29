@@ -1,0 +1,1689 @@
+
+/* ==========================================
+   1. GLOBAL PREVIEW SETTINGS
+   ========================================== */
+
+.fp-overlay {
+    --fp-primary: #227851;
+    --fp-primary-hover: #195e3e;
+    --fp-background: #ffffff;
+    --fp-border: #e5e7eb;
+    --fp-text: #20252b;
+}
+
+.fp-overlay *,
+.fp-overlay *::before,
+.fp-overlay *::after {
+    box-sizing: border-box;
+}
+
+.fp-overlay [hidden],
+.fp-overlay[hidden] {
+    display: none !important;
+}
+
+
+/* ==========================================
+   2. IMAGE FILES GRID
+   ========================================== */
+
+.image-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 16px;
+
+    margin-top: 16px;
+}
+
+.image-card {
+    min-width: 0;
+
+    background: #ffffff;
+
+    border: 1px solid #e5e5e5;
+
+    border-radius: 10px;
+
+    padding: 12px;
+}
+
+.image-name {
+    font-size: 0.9em;
+
+    margin-bottom: 8px;
+
+    overflow-wrap: anywhere;
+}
+
+.image-thumb {
+    display: block;
+
+    width: 100%;
+    height: 160px;
+
+    object-fit: cover;
+
+    border-radius: 8px;
+
+    transition: transform 0.25s ease;
+}
+
+.image-actions {
+    margin-top: 10px;
+}
+
+
+/* ==========================================
+   3. IMAGE PREVIEW TRIGGER
+   ========================================== */
+
+.image-preview-trigger {
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+
+    padding: 0;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: transparent;
+
+    overflow: hidden;
+
+    cursor: zoom-in;
+}
+
+.image-preview-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(0, 0, 0, 0.35);
+
+    color: #ffffff;
+
+    font-size: 28px;
+
+    opacity: 0;
+
+    transition: opacity 0.2s ease;
+}
+
+.image-preview-trigger:hover .image-preview-overlay,
+.image-preview-trigger:focus-visible .image-preview-overlay {
+    opacity: 1;
+}
+
+.image-preview-trigger:hover .image-thumb {
+    transform: scale(1.04);
+}
+
+
+/* ==========================================
+   4. NON-IMAGE FILES GRID
+   ========================================== */
+
+.file-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 16px;
+
+    margin-top: 20px;
+}
+
+.file-card {
+    position: relative;
+
+    min-width: 0;
+    min-height: 200px;
+
+    background: #d9d9d9;
+
+    border-radius: 7px;
+
+    padding: 16px;
+
+    text-align: center;
+}
+
+.file-icon {
+    position: absolute;
+
+    top: 75px;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    font-size: 72px;
+
+    color: #227851;
+}
+
+.pdf-file-icon {
+    color: #227851;
+}
+
+.file-eye {
+    position: absolute;
+
+    top: 10px;
+    right: 10px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    padding: 0;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    font-size: 20px;
+
+    color: #227851;
+
+    transition:
+
+        background 0.2s ease,
+
+        color 0.2s ease;
+}
+
+.file-eye:hover {
+    background: #227851;
+
+    color: #ffffff;
+}
+
+.file-name {
+    font-size: 0.85em;
+
+    margin-top: 110px;
+
+    margin-bottom: 8px;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   5. DOWNLOAD ALL FILES
+   ========================================== */
+
+.download-all-container {
+    display: flex;
+
+    justify-content: center;
+
+    margin-top: 30px;
+}
+
+
+/* ==========================================
+   6. MODAL OVERLAY
+   ========================================== */
+
+.fp-overlay {
+    position: fixed;
+
+    inset: 0;
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px;
+
+    background: rgba(0, 0, 0, 0.78);
+
+    backdrop-filter: blur(4px);
+
+    -webkit-backdrop-filter: blur(4px);
+
+    z-index: 10000;
+
+    box-sizing: border-box;
+}
+
+.fp-overlay.show {
+    display: flex;
+
+    animation: fpFadeIn 0.18s ease;
+}
+
+@keyframes fpFadeIn {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* ==========================================
+   7. MODAL CONTAINER
+   ========================================== */
+
+.fp-modal {
+    position: relative;
+
+    display: flex;
+
+    flex-direction: column;
+
+    width: 100%;
+
+    max-width: 1100px;
+
+    max-height: 92vh;
+    max-height: 92dvh;
+
+    min-height: 0;
+
+    background: var(--fp-background);
+
+    color: var(--fp-text);
+
+    border-radius: 14px;
+
+    overflow: hidden;
+
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+
+    animation: fpModalIn 0.2s ease;
+}
+
+@keyframes fpModalIn {
+
+    from {
+        opacity: 0;
+
+        transform: translateY(12px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* ==========================================
+   8. MODAL HEADER
+   ========================================== */
+
+.fp-header {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    flex-shrink: 0;
+
+    gap: 16px;
+
+    padding: 18px 22px;
+
+    border-bottom: 1px solid var(--fp-border);
+}
+
+.fp-header-info {
+    flex: 1;
+
+    min-width: 0;
+}
+
+.fp-file-type {
+    display: inline-block;
+
+    padding: 3px 9px;
+
+    margin-bottom: 6px;
+
+    background: rgba(34, 120, 81, 0.12);
+
+    color: var(--fp-primary);
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.8px;
+
+    border-radius: 4px;
+}
+
+#filePreviewTitle {
+    margin: 0;
+
+    color: var(--fp-text);
+
+    font-size: 17px;
+
+    font-weight: 600;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+}
+
+
+/* ==========================================
+   9. CLOSE BUTTON
+   ========================================== */
+
+.fp-close {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 40px;
+    height: 40px;
+
+    padding: 0;
+
+    border: none;
+
+    background: transparent;
+
+    color: #333333;
+
+    font-size: 30px;
+
+    cursor: pointer;
+
+    transition:
+
+        color 0.2s ease,
+
+        transform 0.2s ease;
+}
+
+.fp-close i {
+    color: inherit;
+}
+
+.fp-close:hover {
+    color: var(--fp-primary);
+
+    transform: scale(1.08);
+}
+
+
+/* ==========================================
+   10. PREVIEW BODY
+   ========================================== */
+
+.fp-body {
+    position: relative;
+
+    display: flex;
+
+    align-items: stretch;
+
+    flex: 1 1 auto;
+
+    min-height: 0;
+    min-width: 0;
+
+    padding: 16px 66px;
+
+    background: #f1f3f5;
+
+    overflow: hidden;
+}
+
+.fp-content {
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+
+    height: 65vh;
+    height: 65dvh;
+
+    min-height: 0;
+    min-width: 0;
+
+    overflow: hidden;
+
+    border-radius: 8px;
+}
+
+
+/* ==========================================
+   11. IMAGE PREVIEW
+   ========================================== */
+
+.fp-image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    max-width: 100%;
+    max-height: 100%;
+
+    object-fit: contain;
+
+    user-select: none;
+
+    -webkit-user-drag: none;
+
+    touch-action: pan-y pinch-zoom;
+}
+
+
+/* ==========================================
+   12. TEXT PREVIEW
+   ========================================== */
+
+.fp-text {
+    width: 100%;
+    height: 100%;
+
+    box-sizing: border-box;
+
+    margin: 0;
+
+    padding: 20px;
+
+    background: #ffffff;
+
+    color: #20252b;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 8px;
+
+    font-family:
+
+        Consolas,
+
+        Monaco,
+
+        "Courier New",
+
+        monospace;
+
+    font-size: 14px;
+
+    line-height: 1.65;
+
+    text-align: left;
+
+    white-space: pre-wrap;
+
+    overflow-wrap: anywhere;
+
+    overflow: auto;
+
+    tab-size: 4;
+
+    overscroll-behavior: contain;
+}
+
+
+/* ==========================================
+   13. PREVIOUS AND NEXT FILE BUTTONS
+
+   These remain horizontal because they
+   navigate between files, not PDF pages.
+   ========================================== */
+
+.fp-nav {
+    position: absolute;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    z-index: 20;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    padding: 0;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: var(--fp-primary);
+
+    color: #ffffff;
+
+    font-size: 18px;
+
+    cursor: pointer;
+
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+
+    transition:
+
+        background 0.2s ease,
+
+        opacity 0.2s ease,
+
+        box-shadow 0.2s ease;
+}
+
+.fp-nav i {
+    color: inherit;
+}
+
+.fp-nav-prev {
+    left: 11px;
+}
+
+.fp-nav-next {
+    right: 11px;
+}
+
+.fp-nav:hover:not(:disabled) {
+    background: var(--fp-primary-hover);
+
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.2);
+}
+
+.fp-nav:disabled {
+    opacity: 0.25;
+
+    cursor: not-allowed;
+
+    box-shadow: none;
+}
+
+
+/* ==========================================
+   14. LOADING INDICATOR
+   ========================================== */
+
+.fp-loading {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 10;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 16px;
+
+    background: rgba(241, 243, 245, 0.88);
+
+    color: #666666;
+
+    font-size: 14px;
+}
+
+.fp-spinner {
+    width: 38px;
+    height: 38px;
+
+    border: 4px solid #d9e5df;
+
+    border-top-color: var(--fp-primary);
+
+    border-radius: 50%;
+
+    animation: fpSpin 0.8s linear infinite;
+}
+
+@keyframes fpSpin {
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* ==========================================
+   15. PREVIEW ERROR
+   ========================================== */
+
+.fp-error {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    padding: 20px;
+
+    text-align: center;
+
+    color: #666666;
+}
+
+.fp-error i {
+    font-size: 42px;
+
+    color: #999999;
+
+    margin-bottom: 10px;
+}
+
+.fp-error p {
+    margin: 0;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+}
+
+
+/* ==========================================
+   16. MODAL FOOTER
+   ========================================== */
+
+.fp-footer {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    flex-shrink: 0;
+
+    gap: 12px;
+
+    padding: 14px 22px 18px;
+
+    border-top: 1px solid var(--fp-border);
+}
+
+
+/* ==========================================
+   17. FILE POSITION COUNTER
+   ========================================== */
+
+.fp-counter {
+    font-size: 14px;
+
+    font-weight: 600;
+
+    color: #666666;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ==========================================
+   18. FOOTER ACTION BUTTONS
+   ========================================== */
+
+.fp-actions {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    width: 100%;
+}
+
+.fp-action-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    min-width: 150px;
+
+    padding: 12px 20px;
+
+    border: none;
+
+    border-radius: 7px;
+
+    background: var(--fp-primary);
+
+    color: #ffffff !important;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    text-decoration: none !important;
+
+    cursor: pointer;
+
+    transition:
+
+        background 0.2s ease,
+
+        transform 0.15s ease;
+}
+
+.fp-action-btn i {
+    color: inherit;
+}
+
+.fp-action-btn:hover {
+    background: var(--fp-primary-hover);
+}
+
+.fp-action-btn:active {
+    transform: translateY(1px);
+}
+
+
+/* ==========================================
+   19. CONTINUOUS PDF.JS VIEWER
+   ========================================== */
+
+.fp-pdf-viewer {
+    display: flex;
+
+    flex-direction: column;
+
+    width: 100%;
+    height: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    background: #d8dbdf;
+
+    border-radius: 8px;
+
+    overflow: hidden;
+}
+
+
+/* ==========================================
+   20. PDF VIEWER MODAL SIZE
+   ========================================== */
+
+.fp-overlay[data-preview-type="pdf"] .fp-modal {
+    max-width: 1200px;
+}
+
+.fp-overlay[data-preview-type="pdf"] .fp-content {
+    height: 68vh;
+    height: 68dvh;
+}
+
+
+/* ==========================================
+   21. FIXED PDF TOOLBAR
+
+   The toolbar remains visible while
+   PDF pages scroll underneath it.
+   ========================================== */
+
+.fp-pdf-toolbar {
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    flex-shrink: 0;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    min-height: 48px;
+
+    padding: 8px 12px;
+
+    background: #333333;
+
+    color: #ffffff;
+
+    box-sizing: border-box;
+
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+
+    z-index: 5;
+}
+
+.fp-pdf-toolbar-group {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+}
+
+
+/* ==========================================
+   22. PDF TOOLBAR BUTTONS
+   ========================================== */
+
+.fp-pdf-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 32px;
+    height: 32px;
+
+    padding: 0;
+
+    border: none;
+
+    border-radius: 5px;
+
+    background: transparent;
+
+    color: #ffffff;
+
+    font-size: 14px;
+
+    cursor: pointer;
+
+    transition:
+
+        background 0.2s ease,
+
+        opacity 0.2s ease;
+}
+
+.fp-pdf-btn i {
+    color: inherit;
+}
+
+.fp-pdf-btn:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.fp-pdf-btn:active:not(:disabled) {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.fp-pdf-btn:disabled {
+    opacity: 0.3;
+
+    cursor: not-allowed;
+}
+
+
+/* ==========================================
+   23. PDF VERTICAL PAGE NAVIGATION
+   ========================================== */
+
+#pdfPrevPage,
+#pdfNextPage {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 32px;
+    height: 32px;
+
+    padding: 0;
+
+    border: none;
+
+    border-radius: 5px;
+
+    background: transparent;
+
+    color: #ffffff;
+
+    cursor: pointer;
+
+    transition:
+
+        background 0.2s ease,
+
+        opacity 0.2s ease;
+}
+
+#pdfPrevPage:hover:not(:disabled),
+#pdfNextPage:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+#pdfPrevPage:disabled,
+#pdfNextPage:disabled {
+    opacity: 0.3;
+
+    cursor: not-allowed;
+}
+
+
+/* ==========================================
+   24. PDF PAGE NUMBER INPUT
+   ========================================== */
+
+.fp-pdf-page-input {
+    width: 48px;
+    height: 30px;
+
+    padding: 4px;
+
+    border: 1px solid #666666;
+
+    border-radius: 4px;
+
+    background: #252525;
+
+    color: #ffffff;
+
+    font-size: 13px;
+
+    text-align: center;
+
+    font-variant-numeric: tabular-nums;
+
+    box-sizing: border-box;
+
+    appearance: textfield;
+
+    -moz-appearance: textfield;
+}
+
+.fp-pdf-page-input::-webkit-inner-spin-button,
+.fp-pdf-page-input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+
+    margin: 0;
+}
+
+.fp-pdf-page-input:focus {
+    outline: none;
+
+    border-color: #51b98a;
+}
+
+.fp-pdf-page-input:disabled {
+    opacity: 0.5;
+
+    cursor: not-allowed;
+}
+
+.fp-pdf-page-separator {
+    color: #aaaaaa;
+
+    font-size: 14px;
+}
+
+#pdfTotalPages {
+    min-width: 20px;
+
+    color: #ffffff;
+
+    font-size: 13px;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ==========================================
+   25. PDF ZOOM LEVEL
+   ========================================== */
+
+#pdfZoomLevel {
+    min-width: 48px;
+
+    color: #ffffff;
+
+    font-size: 13px;
+
+    font-weight: 500;
+
+    text-align: center;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ==========================================
+   26. VERTICAL PDF SCROLL CONTAINER
+   ========================================== */
+
+.fp-pdf-canvas-container {
+    position: relative;
+
+    flex: 1 1 auto;
+
+    width: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    padding: 16px;
+
+    background: #d8dbdf;
+
+    overflow-y: auto;
+    overflow-x: auto;
+
+    box-sizing: border-box;
+
+    overscroll-behavior: contain;
+
+    overflow-anchor: none;
+
+    scrollbar-gutter: stable;
+
+    scrollbar-width: thin;
+
+    scrollbar-color: #92979d #d8dbdf;
+
+    touch-action: pan-x pan-y pinch-zoom;
+}
+
+
+/* ==========================================
+   27. PDF PAGES CONTAINER
+
+   All PDF pages are arranged vertically.
+   ========================================== */
+
+.fp-pdf-pages {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 16px;
+
+    width: max-content;
+
+    min-width: 100%;
+
+    min-height: 100%;
+
+    padding-bottom: 4px;
+
+    box-sizing: border-box;
+}
+
+
+/* ==========================================
+   28. INDIVIDUAL PDF PAGE
+   ========================================== */
+
+.fp-pdf-page {
+    position: relative;
+
+    display: block;
+
+    flex-shrink: 0;
+
+    max-width: none;
+
+    background: #ffffff;
+
+    border-radius: 2px;
+
+    box-shadow:
+
+        0 2px 8px rgba(0, 0, 0, 0.18);
+
+    overflow: hidden;
+
+    box-sizing: border-box;
+}
+
+
+/* ==========================================
+   29. INDIVIDUAL PDF PAGE CANVAS
+   ========================================== */
+
+.fp-pdf-page-canvas {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    max-width: none;
+    max-height: none;
+
+    margin: 0;
+
+    padding: 0;
+
+    background: #ffffff;
+
+    border: none;
+}
+
+
+/* ==========================================
+   30. PDF PAGE LOADING PLACEHOLDER
+
+   Displayed until the page is rendered.
+   ========================================== */
+
+.fp-pdf-page-placeholder {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+
+    background: #ffffff;
+
+    color: #999999;
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+    text-align: center;
+
+    user-select: none;
+}
+
+
+/* ==========================================
+   31. PDF LOADING OVERLAY
+   ========================================== */
+
+.fp-overlay[data-preview-type="pdf"] .fp-loading {
+    pointer-events: none;
+}
+
+
+/* ==========================================
+   32. PDF SCROLLBAR
+   ========================================== */
+
+.fp-pdf-canvas-container::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+.fp-pdf-canvas-container::-webkit-scrollbar-track {
+    background: #d8dbdf;
+}
+
+.fp-pdf-canvas-container::-webkit-scrollbar-thumb {
+    background: #92979d;
+
+    border: 2px solid #d8dbdf;
+
+    border-radius: 8px;
+}
+
+.fp-pdf-canvas-container::-webkit-scrollbar-thumb:hover {
+    background: #747a80;
+}
+
+.fp-pdf-canvas-container::-webkit-scrollbar-corner {
+    background: #d8dbdf;
+}
+
+
+/* ==========================================
+   33. KEYBOARD FOCUS
+   ========================================== */
+
+.fp-overlay button:focus-visible,
+.fp-overlay a:focus-visible,
+.fp-overlay pre:focus-visible,
+.image-preview-trigger:focus-visible,
+.file-eye:focus-visible {
+    outline: 3px solid #51b98a;
+
+    outline-offset: 3px;
+}
+
+.fp-pdf-btn:focus-visible,
+.fp-pdf-page-input:focus-visible,
+.fp-pdf-canvas-container:focus-visible {
+    outline: 2px solid #51b98a;
+
+    outline-offset: -2px;
+}
+
+
+/* ==========================================
+   34. TABLET RESPONSIVE DESIGN
+   ========================================== */
+
+@media (max-width: 992px) {
+
+    .image-grid,
+    .file-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .fp-modal {
+        max-width: 95vw;
+    }
+
+    .fp-overlay[data-preview-type="pdf"] .fp-modal {
+        max-width: 95vw;
+    }
+}
+
+
+/* ==========================================
+   35. MOBILE RESPONSIVE DESIGN
+   ========================================== */
+
+@media (max-width: 768px) {
+
+    /* File grids */
+
+    .image-grid,
+    .file-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+
+    /* Modal */
+
+    .fp-overlay {
+        padding: 10px;
+    }
+
+    .fp-modal {
+        max-width: 100%;
+
+        max-height: 96vh;
+        max-height: 96dvh;
+
+        border-radius: 10px;
+    }
+
+    .fp-overlay[data-preview-type="pdf"] .fp-modal {
+        max-width: 100%;
+    }
+
+
+    /* Header */
+
+    .fp-header {
+        padding: 12px 14px;
+    }
+
+    #filePreviewTitle {
+        font-size: 14px;
+    }
+
+
+    /* Preview body */
+
+    .fp-body {
+        padding: 10px 44px;
+    }
+
+    .fp-content {
+        height: 65vh;
+        height: 65dvh;
+    }
+
+    .fp-overlay[data-preview-type="pdf"] .fp-content {
+        height: 65vh;
+        height: 65dvh;
+    }
+
+
+    /* File navigation */
+
+    .fp-nav {
+        width: 32px;
+        height: 32px;
+
+        font-size: 14px;
+    }
+
+    .fp-nav-prev {
+        left: 6px;
+    }
+
+    .fp-nav-next {
+        right: 6px;
+    }
+
+
+    /* Text preview */
+
+    .fp-text {
+        padding: 12px;
+
+        font-size: 12px;
+    }
+
+
+    /* Footer */
+
+    .fp-footer {
+        padding: 12px 14px;
+    }
+
+    .fp-action-btn {
+        flex: 1;
+
+        min-width: 0;
+
+        padding: 10px 12px;
+    }
+
+
+    /* PDF toolbar */
+
+    .fp-pdf-toolbar {
+        padding: 6px 8px;
+
+        gap: 6px;
+
+        justify-content: center;
+    }
+
+    .fp-pdf-toolbar-group {
+        gap: 5px;
+    }
+
+    .fp-pdf-btn,
+    #pdfPrevPage,
+    #pdfNextPage {
+        width: 30px;
+        height: 30px;
+
+        font-size: 12px;
+    }
+
+    .fp-pdf-page-input {
+        width: 38px;
+        height: 27px;
+
+        font-size: 12px;
+    }
+
+    #pdfZoomLevel {
+        min-width: 40px;
+
+        font-size: 12px;
+    }
+
+
+    /* PDF continuous pages */
+
+    .fp-pdf-canvas-container {
+        padding: 10px;
+    }
+
+    .fp-pdf-pages {
+        gap: 10px;
+    }
+
+    .fp-pdf-page {
+        border-radius: 1px;
+    }
+}
+
+
+/* ==========================================
+   36. SMALL MOBILE DEVICES
+   ========================================== */
+
+@media (max-width: 480px) {
+
+    /* File grids */
+
+    .image-grid,
+    .file-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    /* Modal */
+
+    .fp-overlay {
+        padding: 6px;
+    }
+
+    .fp-modal {
+        border-radius: 8px;
+    }
+
+    .fp-body {
+        padding: 8px 38px;
+    }
+
+    .fp-content {
+        height: 60vh;
+        height: 60dvh;
+    }
+
+    .fp-overlay[data-preview-type="pdf"] .fp-content {
+        height: 60vh;
+        height: 60dvh;
+    }
+
+
+    /* File navigation buttons */
+
+    .fp-nav {
+        width: 28px;
+        height: 28px;
+
+        font-size: 12px;
+    }
+
+    .fp-nav-prev {
+        left: 5px;
+    }
+
+    .fp-nav-next {
+        right: 5px;
+    }
+
+
+    /* Close button */
+
+    .fp-close {
+        width: 32px;
+        height: 32px;
+
+        font-size: 26px;
+    }
+
+
+    /* PDF toolbar */
+
+    .fp-pdf-toolbar {
+        flex-direction: column;
+
+        align-items: center;
+
+        gap: 4px;
+    }
+
+    .fp-pdf-toolbar-group {
+        width: 100%;
+    }
+
+
+    /* PDF continuous pages */
+
+    .fp-pdf-canvas-container {
+        padding: 6px;
+    }
+
+    .fp-pdf-pages {
+        gap: 8px;
+    }
+
+    .fp-pdf-page-placeholder {
+        font-size: 12px;
+    }
+
+    .fp-pdf-canvas-container::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+    }
+
+    .fp-overlay[data-preview-type="pdf"] .fp-modal {
+        max-width: 100%;
+    }
+
+
+    /* Footer */
+
+    .fp-footer {
+        gap: 8px;
+
+        padding: 10px;
+    }
+
+    .fp-action-btn {
+        font-size: 13px;
+    }
+}
+
+
+/* ==========================================
+   37. MOBILE LANDSCAPE
+   ========================================== */
+
+@media (max-height: 500px) and (orientation: landscape) {
+
+    .fp-overlay {
+        padding: 6px;
+    }
+
+    .fp-modal {
+        max-height: 96vh;
+        max-height: 96dvh;
+    }
+
+    .fp-header {
+        padding: 6px 12px;
+    }
+
+    .fp-file-type {
+        margin-bottom: 2px;
+    }
+
+    .fp-content {
+        height: 60vh;
+        height: 60dvh;
+    }
+
+    .fp-overlay[data-preview-type="pdf"] .fp-content {
+        height: 60vh;
+        height: 60dvh;
+    }
+
+    .fp-pdf-toolbar {
+        flex-direction: row;
+
+        flex-wrap: wrap;
+
+        padding: 4px 8px;
+    }
+
+    .fp-pdf-toolbar-group {
+        width: auto;
+    }
+
+    .fp-footer {
+        flex-direction: row;
+
+        justify-content: space-between;
+
+        padding: 6px 12px;
+    }
+
+    .fp-actions {
+        width: auto;
+    }
+
+    .fp-action-btn {
+        padding: 8px 14px;
+    }
+}
+
+
+/* ==========================================
+   38. REDUCED MOTION
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .fp-overlay,
+    .fp-modal,
+    .image-thumb,
+    .image-preview-overlay,
+    .file-eye,
+    .fp-close,
+    .fp-nav,
+    .fp-action-btn,
+    .fp-pdf-btn {
+        animation: none;
+
+        transition: none;
+    }
+
+    .fp-spinner {
+        animation-duration: 2s;
+    }
+
+    .fp-pdf-canvas-container {
+        scroll-behavior: auto;
+    }
+}
