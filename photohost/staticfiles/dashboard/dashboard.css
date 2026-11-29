@@ -1079,3 +1079,92 @@
     }
 }
 
+/* ==========================================
+   PASSWORD-PROTECTED SECTION STATISTICS
+   ========================================== */
+
+.stats-group-grid-sections {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.stats-item-icon.stats-icon-protected {
+    background: rgba(183, 121, 31, 0.12);
+    color: #b7791f;
+}
+
+.stats-icon-protected i {
+    color: #b7791f;
+}
+
+
+/* ==========================================
+   SECTION TABLE PASSWORD INDICATOR
+   ========================================== */
+
+.section-slug-wrapper {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.section-slug-wrapper code {
+    white-space: nowrap;
+}
+
+.section-lock-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 27px;
+    height: 27px;
+
+    flex-shrink: 0;
+
+    background: rgba(183, 121, 31, 0.12);
+    color: #b7791f;
+
+    border-radius: 6px;
+
+    font-size: 13px;
+
+    cursor: help;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+.section-lock-icon:hover {
+    background: #b7791f;
+    color: #ffffff;
+}
+
+.section-lock-icon i {
+    color: inherit;
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+   ========================================== */
+
+@media (max-width: 480px) {
+
+    .stats-group-grid-sections {
+        grid-template-columns: 1fr;
+    }
+
+    .section-slug-wrapper {
+        gap: 5px;
+    }
+
+    .section-lock-icon {
+        width: 23px;
+        height: 23px;
+        font-size: 11px;
+    }
+}
+
