@@ -82,75 +82,115 @@
     </div>
   </div>
 
+<!-- Sections -->
+<div class="stats-group">
 
-  <!-- Sections -->
-  <div class="stats-group">
-    <div class="stats-group-header">
+  <div class="stats-group-header">
+    <div>
 
-      <div>
-        <div class="stats-group-title">
-          {% translate "Sections" %}
-        </div>
-
-        <div class="stats-group-subtitle">
-          {% translate "Section statistics" %}
-        </div>
-      </div>
-    </div>
-
-    <div class="stats-group-grid">
-
-      <div class="stats-item">
-        <div class="stats-item-icon">
-          <i class="fa-solid fa-layer-group"></i>
-        </div>
-
-        <div class="stats-item-content">
-          <div class="stats-item-label">
-            {% translate "Total created" %}
-          </div>
-
-          <div class="stats-item-value">
-            {{ sections_total }}
-          </div>
-        </div>
+      <div class="stats-group-title">
+        {% translate "Sections" %}
       </div>
 
-      <div class="stats-item">
-        <div class="stats-item-icon stats-icon-success">
-          <i class="fa-solid fa-circle-check"></i>
-        </div>
-
-        <div class="stats-item-content">
-          <div class="stats-item-label">
-            {% translate "Available" %}
-          </div>
-
-          <div class="stats-item-value">
-            {{ sections_available }}
-          </div>
-        </div>
-      </div>
-
-      <div class="stats-item">
-        <div class="stats-item-icon stats-icon-danger">
-          <i class="fa-solid fa-trash"></i>
-        </div>
-
-        <div class="stats-item-content">
-          <div class="stats-item-label">
-            {% translate "Deleted" %}
-          </div>
-
-          <div class="stats-item-value">
-            {{ sections_deleted }}
-          </div>
-        </div>
+      <div class="stats-group-subtitle">
+        {% translate "Section statistics" %}
       </div>
 
     </div>
   </div>
 
+  <div class="stats-group-grid stats-group-grid-sections">
+
+    <!-- Total created -->
+    <div class="stats-item">
+
+      <div class="stats-item-icon">
+        <i class="fa-solid fa-layer-group"></i>
+      </div>
+
+      <div class="stats-item-content">
+
+        <div class="stats-item-label">
+          {% translate "Total created" %}
+        </div>
+
+        <div class="stats-item-value">
+          {{ sections_total }}
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- Available sections -->
+    <div class="stats-item">
+
+      <div class="stats-item-icon stats-icon-success">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+
+      <div class="stats-item-content">
+
+        <div class="stats-item-label">
+          {% translate "Available" %}
+        </div>
+
+        <div class="stats-item-value">
+          {{ sections_available }}
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- Deleted sections -->
+    <div class="stats-item">
+
+      <div class="stats-item-icon stats-icon-danger">
+        <i class="fa-solid fa-trash"></i>
+      </div>
+
+      <div class="stats-item-content">
+
+        <div class="stats-item-label">
+          {% translate "Deleted" %}
+        </div>
+
+        <div class="stats-item-value">
+          {{ sections_deleted }}
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- Password-protected sections -->
+    <div class="stats-item">
+
+      <div class="stats-item-icon stats-icon-protected">
+        <i class="fa-solid fa-lock"></i>
+      </div>
+
+      <div class="stats-item-content">
+
+        <div class="stats-item-label">
+          {% translate "Password protected" %}
+        </div>
+
+        <div class="stats-item-value">
+          {{ sections_password_protected }}
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
 
   <!-- Notes -->
   <div class="stats-group">

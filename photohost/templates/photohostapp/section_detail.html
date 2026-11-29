@@ -1,416 +1,232 @@
 {% extends "base.html" %}
 {% load static %}
 {% load i18n %}
+
 {% block content %}
+
 <div class="container-fluid1">
     <div class="section-card">
 
+        <!-- SECTION HEADER -->
         <div class="section-header">
-  <h1 class="section-title">{% translate "Section" %} {{ section.slug }}</h1>
 
-  <div class="copy-url">
-    <div class="copy-url-box">
-      <input
-        type="text"
-        id="sectionUrl"
-        value="{{ request.build_absolute_uri }}"
-        readonly
-      />
+            <h1 class="section-title">
+                {% translate "Section" %} {{ section.slug }}
+            </h1>
 
-      <button id="copyBtn" title="Copy">
-        <i class="fa fa-copy"></i>
-      </button>
-    </div>
+            <div class="copy-url">
+                <div class="copy-url-box">
 
-    <span id="copyMsg" class="copy-msg" style="display:none;">Copied!</span>
-  </div>
+                    <input
+                        type="text"
+                        id="sectionUrl"
+                        value="{{ request.build_absolute_uri }}"
+                        readonly
+                    />
 
-  <p class="expires">
-    <strong>{% translate "Expires" %}:</strong> {{ section.expires_at }}
-  </p>
-</div>
+                    <button
+                        type="button"
+                        id="copyBtn"
+                        title="{% translate 'Copy' %}"
+                    >
+                        <i class="fa fa-copy"></i>
+                    </button>
 
-<!-- IMAGE FILES GRID (4 per row) -->
-<div class="image-grid">
-{% for f in files %}
-  {% if f.is_image %}
-    <div class="image-card">
-      <div class="image-name">{{ f.original_name }}</div>
+                </div>
 
-      <a href="{{ f.file.url }}" target="_blank">
-        <img src="{{ f.file.url }}"
-             alt="{{ f.original_name }}"
-             class="image-thumb">
-      </a>
+                <span
+                    id="copyMsg"
+                    class="copy-msg"
+                    style="display:none;"
+                >
+                    {% translate "Copied!" %}
+                </span>
+            </div>
 
-      <div class="image-actions">
-        <a href="{% url 'photohostapp:download_file' slug=section.slug file_id=f.id %}"
-           class="btn btn-sm btn-success"
-           style="background:#227851;">
-          <i class="fa fa-download"></i> {% translate "Download" %}
-        </a>
-      </div>
-    </div>
-  {% endif %}
-{% endfor %}
-</div>
+            <p class="expires">
+                <strong>{% translate "Expires" %}:</strong>
+                {{ section.expires_at }}
+            </p>
 
-<hr class="section-divider">
-
-<!-- NON-IMAGE FILES GRID -->
-<div class="file-grid">
-{% for f in files %}
-    {% if not f.is_image %}
-    <div class="file-card">
-
-        {% if f.is_text %}
-            <!-- TXT file -->
-            <i class="fa-solid fa-file-lines file-icon"></i>
-            <button class="open-text-preview file-eye"
-                    data-title="{{ f.original_name }}"
-                    data-text="{{ f.text_preview|escapejs }}"
-                    title="Preview text">
-                <i class="fa-solid fa-eye"></i>
-            </button>
-        {% else %}
-            <!-- ALL OTHER FILE TYPES -->
-            <i class="fa-solid fa-file file-icon"></i>
-        {% endif %}
-
-        <div class="file-name">{{ f.original_name }}</div>
-
-        <a href="{% url 'photohostapp:download_file' slug=section.slug file_id=f.id %}"
-           class="btn btn-sm btn-success"
-           style="background:#227851;">
-            <i class="fa fa-download"></i> {% translate "Download" %}
-        </a>
-
-    </div>
-    {% endif %}
-{% endfor %}
-</div>
-
-<br>
-        <div style="display: flex; justify-content: center; margin-top: 20px;">
-                <a href="{% url 'photohostapp:download_zip' slug=section.slug %}"
-                   class="download-zip">
-                    <i class="fa fa-download" style="font-size:24px; color:#ffff"></i> {% translate "Download All in ZIP" %}
-                </a>
         </div>
-    </div>
 
+
+        <!-- IMAGE FILES GRID -->
+        <div class="image-grid">
+
+            {% for f in files %}
+                {% if f.is_image %}
+
+                    <div class="image-card">
+
+                        <div class="image-name">
+                            {{ f.original_name }}
+                        </div>
+
+                        <!-- CLICK IMAGE TO PREVIEW -->
+                        <button
+                            type="button"
+                            class="open-file-preview image-preview-trigger"
+                            data-type="image"
+                            data-title="{{ f.original_name }}"
+                            data-url="{{ f.file.url }}"
+                            data-download="{% url 'photohostapp:download_file' slug=section.slug file_id=f.id %}"
+                            title="{% translate 'Preview image' %}"
+                        >
+                            <img
+                                src="{{ f.file.url }}"
+                                alt="{{ f.original_name }}"
+                                class="image-thumb"
+                                loading="lazy"
+                            >
+
+                            <span class="image-preview-overlay">
+                                <i class="fa-solid fa-eye"></i>
+                            </span>
+                        </button>
+
+                        <div class="image-actions">
+
+                            <a
+                                href="{% url 'photohostapp:download_file' slug=section.slug file_id=f.id %}"
+                                class="btn btn-sm btn-success"
+                                style="background:#227851;"
+                            >
+                                <i class="fa fa-download"></i>
+                                {% translate "Download" %}
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                {% endif %}
+            {% endfor %}
+
+        </div>
+
+
+        <hr class="section-divider">
+
+
+        <!-- NON-IMAGE FILES GRID -->
+        <div class="file-grid">
+
+            {% for f in files %}
+                {% if not f.is_image %}
+
+                    <div class="file-card">
+
+                        {% if f.is_text %}
+
+                            <!-- TXT FILE -->
+                            <i class="fa-solid fa-file-lines file-icon"></i>
+
+                        {% elif f.is_pdf %}
+
+                            <!-- PDF FILE -->
+                            <i class="fa-solid fa-file-pdf file-icon pdf-file-icon"></i>
+
+                        {% else %}
+
+                            <!-- OTHER FILE TYPES -->
+                            <i class="fa-solid fa-file file-icon"></i>
+
+                        {% endif %}
+
+
+                        <!-- PREVIEW BUTTON -->
+                        {% if f.is_previewable %}
+
+                            <button
+                                type="button"
+                                class="open-file-preview file-eye"
+                                data-type="{{ f.preview_type }}"
+                                data-title="{{ f.original_name }}"
+                                data-url="{{ f.file.url }}"
+                                data-download="{% url 'photohostapp:download_file' slug=section.slug file_id=f.id %}"
+                                {% if f.is_text %}
+                                    data-text="{{ f.text_preview }}"
+                                {% endif %}
+                                title="{% translate 'Preview file' %}"
+                                aria-label="{% translate 'Preview file' %}"
+                            >
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+
+                        {% endif %}
+
+
+                        <div class="file-name">
+                            {{ f.original_name }}
+                        </div>
+
+
+                        <a
+                            href="{% url 'photohostapp:download_file' slug=section.slug file_id=f.id %}"
+                            class="btn btn-sm btn-success"
+                            style="background:#227851;"
+                        >
+                            <i class="fa fa-download"></i>
+                            {% translate "Download" %}
+                        </a>
+
+                    </div>
+
+                {% endif %}
+            {% endfor %}
+
+        </div>
+
+
+        <!-- DOWNLOAD ALL FILES -->
+        <div class="download-all-container">
+
+            <a
+                href="{% url 'photohostapp:download_zip' slug=section.slug %}"
+                class="download-zip"
+            >
+                <i
+                    class="fa fa-download"
+                    style="font-size:24px; color:#fff;"
+                ></i>
+
+                {% translate "Download All in ZIP" %}
+
+            </a>
+
+        </div>
+
+    </div>
 </div>
+
+
+<!-- UNIVERSAL FILE PREVIEW MODAL -->
 {% include "includes/text_preview_modal.html" %}
 
+
 {% endblock %}
+
 
 {% block extra_js %}
-<script>
-document.addEventListener('DOMContentLoaded', () => {
 
-    /* ==========================================
-       1. Copy Section URL
-       ========================================== */
+    {{ block.super }}
 
-    const sectionCopyBtn = document.getElementById('copyBtn');
-    const sectionUrl = document.getElementById('sectionUrl');
-    const copyMsg = document.getElementById('copyMsg');
+    <script
+        src="{% static 'photohostapp/js/file-preview.js' %}?v=2.0.2"
+        defer
+    ></script>
 
-    if (sectionCopyBtn && sectionUrl) {
-        sectionCopyBtn.addEventListener('click', async () => {
-            try {
-                await navigator.clipboard.writeText(sectionUrl.value);
-
-                if (copyMsg) {
-                    copyMsg.style.display = 'inline';
-
-                    setTimeout(() => {
-                        copyMsg.style.display = 'none';
-                    }, 2000);
-                }
-
-            } catch (error) {
-                // Fallback for browsers without Clipboard API support
-                sectionUrl.focus();
-                sectionUrl.select();
-                document.execCommand('copy');
-
-                if (copyMsg) {
-                    copyMsg.style.display = 'inline';
-
-                    setTimeout(() => {
-                        copyMsg.style.display = 'none';
-                    }, 2000);
-                }
-            }
-        });
-    }
-
-
-    /* ==========================================
-       2. Text Preview Modal
-       ========================================== */
-
-    const modal = document.getElementById('textPreviewModal');
-
-    if (modal) {
-
-        const closeBtn = modal.querySelector('.modal-close');
-        const titleEl = document.getElementById('textPreviewTitle');
-        const contentEl = document.getElementById('textPreviewContent');
-        const copyTextBtn = document.getElementById('copyTextPreviewBtn');
-
-        // Open text preview
-        document.querySelectorAll('.open-text-preview').forEach(btn => {
-
-            btn.addEventListener('click', () => {
-
-                if (titleEl) {
-                    titleEl.textContent = btn.dataset.title || '';
-                }
-
-                if (contentEl) {
-                    const encodedText = btn.dataset.text || '';
-
-                    try {
-                        const decodedText = JSON.parse('"' + encodedText + '"');
-                        contentEl.textContent = decodedText;
-                    } catch (error) {
-                        contentEl.textContent = encodedText;
-                    }
-                }
-
-                modal.classList.add('show');
-                modal.setAttribute('aria-hidden', 'false');
-            });
-        });
-
-
-        // Copy text preview content
-        if (copyTextBtn && contentEl) {
-
-            copyTextBtn.addEventListener('click', async () => {
-
-                const text = contentEl.textContent || '';
-
-                try {
-                    await navigator.clipboard.writeText(text);
-
-                } catch (error) {
-                    const range = document.createRange();
-                    range.selectNodeContents(contentEl);
-
-                    const selection = window.getSelection();
-                    selection.removeAllRanges();
-                    selection.addRange(range);
-
-                    document.execCommand('copy');
-                    selection.removeAllRanges();
-                }
-
-                copyTextBtn.textContent = 'Copied!';
-
-                setTimeout(() => {
-                    copyTextBtn.textContent = 'Copy';
-                }, 1500);
-            });
-        }
-
-
-        // Close modal
-        function closeTextModal() {
-            modal.classList.remove('show');
-            modal.setAttribute('aria-hidden', 'true');
-        }
-
-        if (closeBtn) {
-            closeBtn.addEventListener('click', closeTextModal);
-        }
-
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal) {
-                closeTextModal();
-            }
-        });
-
-        // Close modal using Escape
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && modal.classList.contains('show')) {
-                closeTextModal();
-            }
-        });
-    }
-
-});
-</script>
 {% endblock %}
 
+
 {% block extra_css %}
-<style>
-.modal-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.45);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    z-index: 2000;
-}
 
-.modal-overlay.show {
-    display: flex;
-}
-.modal-content {
-  position: relative;
-  overflow: visible;         /* IMPORTANT: prevents close button being cut off */
-}
-.modal-close {
-  position: absolute;
-  top: 25px;
-  right: 12px;
-  z-index: 9999;             /* IMPORTANT: sits on top */
-  border: none;
-  background: transparent;
-  cursor: pointer;
-  color: #000;
-}
+    {{ block.super }}
 
-.modal-close i {
-  color: #000 !important;   /* force black even if FA styles override */
-}
+    <link
+        rel="stylesheet"
+        href="{% static 'photohostapp/css/file-preview.css' %}?v=2.0.2"
+    >
 
-.ocr-container {
-  position: relative;
-}
-
-#textPreviewContent {
-  white-space: pre-wrap;
-  background: #f8f9fa;
-  padding: 14px;
-  border-radius: 6px;
-  max-height: 400px;
-  overflow: auto;
-  margin: 0;
-}
-
-/* new bottom big copy button */
-.modal-copy-btn {
-  margin-top: 14px;
-  width: 100%;
-  padding: 12px 16px;
-  font-size: 1rem;
-  font-weight: 600;
-  border: none;
-  border-radius: 8px;
-  background: #227851;
-  color: #fff;
-  cursor: pointer;
-}
-
-.modal-copy-btn:active {
-  transform: translateY(1px);
-}
-
-
-.modal-lg {
-    max-width: 700px;
-}
-
-
-    .file-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
-    margin-top: 20px;
-}
-
-.file-card {
-    position: relative;
-    background: #D9D9D9;
-    border-radius: 7px;
-    padding: 16px;
-    height: 200px;
-    text-align: center;
-}
-
-.file-icon {
-    font-size: 72px;
-    color: #227851;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -60%);
-}
-
-.file-eye {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    border: none;
-    background: none;
-    cursor: pointer;
-    font-size: 20px;
-    color: #227851;
-}
-
-.file-name {
-    font-size: 0.85em;
-    margin-top: 110px;
-    word-break: break-word;
-}
-
-/* Responsive */
-@media (max-width: 992px) {
-    .file-grid { grid-template-columns: repeat(3, 1fr); }
-}
-@media (max-width: 768px) {
-    .file-grid { grid-template-columns: repeat(2, 1fr); }
-}
-@media (max-width: 480px) {
-    .file-grid { grid-template-columns: 1fr; }
-}
-.image-grid{
-  display:grid;
-  grid-template-columns:repeat(4, 1fr);
-  gap:16px;
-  margin-top:16px;
-}
-
-.image-card{
-  background:#fff;
-  border:1px solid #e5e5e5;
-  border-radius:10px;
-  padding:12px;
-}
-
-.image-name{
-  font-size:0.9em;
-  margin-bottom:8px;
-  word-break:break-word;
-}
-
-.image-thumb{
-  width:100%;
-  height:160px;
-  object-fit:cover;
-  border-radius:8px;
-  display:block;
-}
-
-.image-actions{
-  margin-top:10px;
-}
-
-/* Responsive */
-@media (max-width: 992px){
-  .image-grid{ grid-template-columns:repeat(3, 1fr); }
-}
-@media (max-width: 768px){
-  .image-grid{ grid-template-columns:repeat(2, 1fr); }
-}
-@media (max-width: 480px){
-  .image-grid{ grid-template-columns:1fr; }
-}
-
-</style>
 {% endblock %}

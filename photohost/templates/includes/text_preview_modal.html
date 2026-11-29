@@ -1,18 +1,300 @@
-<div id="textPreviewModal" class="modal-overlay">
-  <div class="modal-content modal-lg">
-    <button class="modal-close" aria-label="Close">
-      <i class="fas fa-times-circle" style="font-size:36px"></i>
-    </button>
+{% load static %}
+{% load i18n %}
 
-    <h5 id="textPreviewTitle" class="mb-3"></h5>
+<div
+    id="filePreviewModal"
+    class="fp-overlay"
+    aria-hidden="true"
 
-    <div class="ocr-container">
-      <pre id="textPreviewContent"></pre>
+    data-pdfjs-module="{% static 'vendor/build/pdf.mjs' %}"
+    data-pdfjs-worker="{% static 'vendor/build/pdf.worker.mjs' %}"
+    data-pdfjs-cmaps="{% static 'vendor/web/cmaps/' %}"
+    data-pdfjs-fonts="{% static 'vendor/web/standard_fonts/' %}"
+    data-pdfjs-wasm="{% static 'vendor/web/wasm/' %}"
+    data-pdfjs-iccs="{% static 'vendor/web/iccs/' %}"
+>
 
-      <!-- moved to bottom -->
-      <button id="copyTextPreviewBtn" class="modal-copy-btn">
-        Copy
-      </button>
+    <div
+        class="fp-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="filePreviewTitle"
+    >
+
+        <!-- MODAL HEADER -->
+        <div class="fp-header">
+
+            <div class="fp-header-info">
+
+                <span
+                    id="filePreviewType"
+                    class="fp-file-type"
+                ></span>
+
+                <h5 id="filePreviewTitle"></h5>
+
+            </div>
+
+            <button
+                type="button"
+                id="filePreviewClose"
+                class="fp-close"
+                aria-label="{% translate 'Close' %}"
+            >
+                <i class="fas fa-times-circle"></i>
+            </button>
+
+        </div>
+
+
+        <!-- PREVIEW BODY -->
+        <div class="fp-body">
+
+            <!-- PREVIOUS FILE -->
+            <button
+                type="button"
+                id="filePreviewPrev"
+                class="fp-nav fp-nav-prev"
+                title="{% translate 'Previous file' %}"
+                aria-label="{% translate 'Previous file' %}"
+            >
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+
+
+            <!-- PREVIEW CONTENT -->
+            <div class="fp-content" id="filePreviewContent">
+
+                <!-- LOADING INDICATOR -->
+                <div
+                    id="filePreviewLoading"
+                    class="fp-loading"
+                    hidden
+                >
+                    <div class="fp-spinner"></div>
+
+                    <span>
+                        {% translate "Loading preview..." %}
+                    </span>
+                </div>
+
+
+                <!-- IMAGE PREVIEW -->
+                <img
+                    id="filePreviewImage"
+                    class="fp-image"
+                    alt=""
+                    hidden
+                >
+
+
+<!-- PDF.js Viewer -->
+        <div
+            id="filePreviewPdf"
+            class="fp-pdf-viewer"
+            hidden
+        >
+            <!-- PDF Toolbar -->
+            <div class="fp-pdf-toolbar">
+
+                <!-- Page Navigation -->
+                <div class="fp-pdf-toolbar-group">
+
+                    <!-- Previous Page -->
+                    <button
+                        type="button"
+                        id="pdfPrevPage"
+                        class="fp-pdf-btn"
+                        title="{% translate 'Previous page' %}"
+                        aria-label="{% translate 'Previous page' %}"
+                        disabled
+                    >
+                        <i class="fa-solid fa-chevron-up"></i>
+                    </button>
+
+                    <!-- Next Page -->
+                    <button
+                        type="button"
+                        id="pdfNextPage"
+                        class="fp-pdf-btn"
+                        title="{% translate 'Next page' %}"
+                        aria-label="{% translate 'Next page' %}"
+                        disabled
+                    >
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+
+                    <!-- Page Number Input -->
+                    <input
+                        type="number"
+                        id="pdfPageInput"
+                        class="fp-pdf-page-input"
+                        min="1"
+                        max="1"
+                        value="1"
+                        aria-label="{% translate 'Page number' %}"
+                        disabled
+                    >
+
+                    <span class="fp-pdf-page-separator">/</span>
+
+                    <!-- Total Pages -->
+                    <span id="pdfTotalPages">0</span>
+
+                </div>
+
+                <!-- Zoom Controls -->
+                <div class="fp-pdf-toolbar-group">
+
+                    <button
+                        type="button"
+                        id="pdfZoomOut"
+                        class="fp-pdf-btn"
+                        title="{% translate 'Zoom out' %}"
+                        aria-label="{% translate 'Zoom out' %}"
+                        disabled
+                    >
+                        <i class="fa-solid fa-minus"></i>
+                    </button>
+
+                    <span id="pdfZoomLevel">100%</span>
+
+                    <button
+                        type="button"
+                        id="pdfZoomIn"
+                        class="fp-pdf-btn"
+                        title="{% translate 'Zoom in' %}"
+                        aria-label="{% translate 'Zoom in' %}"
+                        disabled
+                    >
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+
+                    <button
+                        type="button"
+                        id="pdfFitWidth"
+                        class="fp-pdf-btn"
+                        title="{% translate 'Fit to width' %}"
+                        aria-label="{% translate 'Fit to width' %}"
+                        disabled
+                    >
+                        <i class="fa-solid fa-arrows-left-right"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Continuous PDF Scroll Container -->
+            <div
+                id="pdfCanvasContainer"
+                class="fp-pdf-canvas-container"
+                tabindex="0"
+                aria-label="{% translate 'PDF document pages' %}"
+            >
+                <div
+                    id="pdfPagesContainer"
+                    class="fp-pdf-pages"
+                ></div>
+            </div>
+
+        </div>
+
+
+                <!-- TEXT PREVIEW -->
+                <pre
+                    id="filePreviewText"
+                    class="fp-text"
+                    tabindex="0"
+                    hidden
+                ></pre>
+
+
+                <!-- ERROR MESSAGE -->
+                <div
+                    id="filePreviewError"
+                    class="fp-error"
+                    hidden
+                >
+
+                    <i class="fa-solid fa-circle-exclamation"></i>
+
+                    <p id="filePreviewErrorMessage">
+                        {% translate "Unable to display this file preview." %}
+                    </p>
+
+                    <p>
+                        {% translate "Please download the file to view it." %}
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- NEXT FILE -->
+            <button
+                type="button"
+                id="filePreviewNext"
+                class="fp-nav fp-nav-next"
+                title="{% translate 'Next file' %}"
+                aria-label="{% translate 'Next file' %}"
+            >
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+        </div>
+
+
+        <!-- MODAL FOOTER -->
+        <div class="fp-footer">
+
+            <div
+                id="filePreviewCounter"
+                class="fp-counter"
+                aria-live="polite"
+            >
+                1 / 1
+            </div>
+
+            <div class="fp-actions">
+
+                <!-- COPY TXT -->
+                <button
+                    type="button"
+                    id="copyTextPreviewBtn"
+                    class="fp-action-btn"
+                    data-copy-label="{% translate 'Copy' %}"
+                    data-copied-label="{% translate 'Copied!' %}"
+                    hidden
+                >
+
+                    <i class="fa-solid fa-copy"></i>
+
+                    <span id="copyTextPreviewLabel">
+                        {% translate "Copy" %}
+                    </span>
+
+                </button>
+
+
+                <!-- DOWNLOAD FILE -->
+                <a
+                    id="filePreviewDownload"
+                    class="fp-action-btn"
+                    href="#"
+                >
+
+                    <i class="fa-solid fa-download"></i>
+
+                    {% translate "Download" %}
+
+                </a>
+
+            </div>
+
+        </div>
+
     </div>
-  </div>
+
 </div>

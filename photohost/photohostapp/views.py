@@ -329,31 +329,74 @@ def section_detail(request, slug):
     if section.is_expired():
         return render(request, "404.html", status=404)
 
-    # NEW: Password protection
+    # Password protection
     if not has_section_access(request, section):
         return redirect(
             "photohostapp:section_password",
             slug=section.slug
         )
 
-    image_extensions = {'.jpg', '.jpeg', '.png', '.gif', '.webp', '.bmp', '.tiff'}
+    image_extensions = {
+        '.jpg',
+        '.jpeg',
+        '.png',
+        '.gif',
+        '.webp',
+        '.bmp',
+        '.tiff',
+        '.avif',
+        '.ico',
+    }
 
     files = []
+
     for f in section.files.all():
         name = getattr(f.file, 'name', '') or ''
         ext = os.path.splitext(name)[1].lower()
         mime, _ = mimetypes.guess_type(name)
 
-        f.is_image = (mime and mime.startswith('image/')) or ext in image_extensions
-        f.is_text = ext == '.txt'
-        f.text_preview = ""
+        # Identify file types
+        f.is_image = bool(
+            (mime and mime.startswith('image/'))
+            or ext in image_extensions
+        )
 
-        if f.is_text:
+        f.is_text = ext == '.txt'
+
+        f.is_pdf = (
+            ext == '.pdf'
+            or mime == 'application/pdf'
+        )
+
+        f.is_previewable = (
+            f.is_image
+            or f.is_text
+            or f.is_pdf
+        )
+
+        f.preview_type = ''
+        f.text_preview = ''
+
+        if f.is_image:
+            f.preview_type = 'image'
+
+        elif f.is_pdf:
+            f.preview_type = 'pdf'
+
+        elif f.is_text:
+            f.preview_type = 'text'
+
             try:
-                with open(f.file.path, "r", encoding="utf-8", errors="ignore") as fh:
-                    f.text_preview = fh.read().strip()
-            except Exception:
-                pass
+                with f.file.open("rb") as fh:
+                    content = fh.read(1024 * 1024)
+
+                    f.text_preview = content.decode(
+                        "utf-8",
+                        errors="replace"
+                    )
+
+            except (OSError, ValueError):
+                f.text_preview = "Unable to load text preview."
 
         files.append(f)
 
@@ -362,10 +405,9 @@ def section_detail(request, slug):
         "photohostapp/section_detail.html",
         {
             "section": section,
-            "files": files
+            "files": files,
         }
     )
-
 
 
 

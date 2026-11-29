@@ -311,32 +311,7 @@ def files_page(request):
     return render(request, "dashboard/shell.html", {"initial_route": "files"})
 
 
-# @dashboard_2fa_required
-# def stats_partial(request):
-#     try:
-#         start, end = _parse_range(request)
-#     except ValueError as e:
-#         return HttpResponseBadRequest(str(e))
-#
-#     start_dt, end_dt = _dt_bounds(start, end)
-#
-#     files_count = StoredFile.objects.filter(uploaded_at__gte=start_dt, uploaded_at__lt=end_dt).count()
-#     sections_count = Section.objects.filter(created_at__gte=start_dt, created_at__lt=end_dt).count()
-#     notes_count = SecretNote.objects.filter(created_at__gte=start_dt, created_at__lt=end_dt).count()
-#
-#     visitors_count = SiteVisit.objects.filter(date__gte=start, date__lte=end).values("visitor_id").distinct().count()
-#
-#     server_stats = _get_server_stats()
-#
-#     return render(request, "dashboard/partials/stats.html", {
-#         "start": start,
-#         "end": end,
-#         "files_count": files_count,
-#         "sections_count": sections_count,
-#         "notes_count": notes_count,
-#         "visitors_count": visitors_count,
-#         "server_stats": server_stats,
-#     })
+
 @dashboard_2fa_required
 def stats_partial(request):
     try:
@@ -377,13 +352,20 @@ def stats_partial(request):
 
     sections_total = section_stats.count()
 
-    sections_available = Section.objects.filter(
+    available_sections = Section.objects.filter(
         created_at__gte=start_dt,
         created_at__lt=end_dt,
-    ).count()
+    )
+
+    sections_available = available_sections.count()
 
     sections_deleted = section_stats.filter(
         deleted_at__isnull=False,
+    ).count()
+
+    # NEW: Password-protected sections
+    sections_password_protected = available_sections.exclude(
+        password_hash=""
     ).count()
 
     #
@@ -436,16 +418,17 @@ def stats_partial(request):
             "sections_total": sections_total,
             "sections_available": sections_available,
             "sections_deleted": sections_deleted,
+            "sections_password_protected": sections_password_protected,
 
             "notes_total": notes_total,
             "notes_available": notes_available,
             "notes_deleted": notes_deleted,
+
             "visitors_count": visitors_count,
 
             "server_stats": server_stats,
         },
     )
-
 @dashboard_2fa_required
 def secret_notes_page(request):
     return render(request, "dashboard/shell.html", {"initial_route": "secret-notes"})
