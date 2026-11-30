@@ -1076,3 +1076,113 @@ msgstr "Копировать в буфер обмена"
 
 #~ msgid "Scan coordinates on pictures"
 #~ msgstr "Сканировать координаты на фотографиях"
+
+
+#: templates/photohostapp/upload.html
+msgid "Private file sharing"
+msgstr "Приватный обмен файлами"
+
+
+#: templates/photohostapp/upload.html
+msgid "Your files."
+msgstr "Ваши файлы."
+
+
+#: templates/photohostapp/upload.html
+msgid "A little more private."
+msgstr "Чуть больше приватности."
+
+
+#: templates/photohostapp/upload.html
+msgid "Upload, store, and share. A simple space for your files, with privacy built in."
+msgstr "Загружайте, храните и делитесь. Простое пространство для ваших файлов с заботой о приватности."
+
+
+#: templates/photohostapp/upload.html
+msgid "A space for every file"
+msgstr "Место для каждого файла"
+
+
+#: templates/photohostapp/upload.html
+msgid "Drop it here"
+msgstr "Перетащите сюда"
+
+
+#: templates/photohostapp/upload.html
+msgid "Choose your files or drag them into your upload space."
+msgstr "Выберите файлы или перетащите их в область загрузки."
+
+
+#: templates/photohostapp/upload.html
+msgid "Make it private"
+msgstr "Добавьте защиту"
+
+
+#: templates/photohostapp/upload.html
+msgid "Choose when files expire and protect your section with a password."
+msgstr "Выберите срок хранения файлов и защитите раздел паролем."
+
+
+#: templates/photohostapp/upload.html
+msgid "Share simply"
+msgstr "Делитесь легко"
+
+
+#: templates/photohostapp/upload.html
+msgid "One link brings your files together. Ready when you are."
+msgstr "Все ваши файлы по одной ссылке. Делитесь, когда удобно."
+
+
+#: dashboard/statistics-interface
+msgid "Activity totals use the selected dates. Available counts show all unexpired content now, regardless of those dates."
+msgstr "Показатели активности относятся к выбранным датам. Доступное содержимое — всё содержимое с неистёкшим сроком хранения на данный момент, независимо от этих дат."
+
+
+#: dashboard/statistics-interface
+msgid "Date filter timezone:"
+msgstr "Часовой пояс фильтра дат:"
+
+
+#: dashboard/statistics-interface
+msgid "Inventory updated:"
+msgstr "Наличие обновлено:"
+
+
+#: dashboard/statistics-interface
+msgid "Uploaded in period"
+msgstr "Загружено за период"
+
+
+#: dashboard/statistics-interface
+msgid "Created in period"
+msgstr "Создано за период"
+
+
+#: dashboard/statistics-interface
+msgid "Deleted in period"
+msgstr "Удалено за период"
+
+
+#: dashboard/statistics-interface
+msgid "Available now"
+msgstr "Доступно сейчас"
+
+
+#: dashboard/statistics-interface
+msgid "Password protected now"
+msgstr "Сейчас защищено паролем"
+
+
+#: dashboard/statistics-interface
+msgid "Loading dashboard data..."
+msgstr "Загрузка данных панели..."
+
+
+#: dashboard/statistics-interface
+msgid "Unable to load dashboard data. Please try again."
+msgstr "Не удалось загрузить данные панели. Повторите попытку."
+
+
+#: dashboard/statistics-interface
+msgid "Upload failed. No files were added. Please try again."
+msgstr "Загрузка не удалась. Файлы не добавлены. Повторите попытку."

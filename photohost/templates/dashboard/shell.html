@@ -3,12 +3,17 @@
 {% load i18n %}
 
 
+{% block body_class %}ximg-dashboard{% endblock %}
+
 {% block extra_css %}
   <link rel="stylesheet" href="{% static 'dashboard/dashboard.css' %}">
 {% endblock %}
 
 {% block content %}
-<div class="dashboard-shell" id="dashboardShell" data-initial-route="{{ initial_route|default:'stats' }}">
+<div class="dashboard-shell" id="dashboardShell"
+     data-base-url="{% url 'dashboard:shell' %}"
+     data-loading-message="{% translate 'Loading dashboard data...' %}"
+     data-error-message="{% translate 'Unable to load dashboard data. Please try again.' %}" data-initial-route="{{ initial_route|default:'stats' }}">
   <aside class="dash-sidebar" id="dashSidebar">
     <div class="dash-sidebar-top">
       <div class="dash-brand">{% translate "Dashboard" %}</div>

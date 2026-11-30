@@ -1,5 +1,5 @@
 import uuid
-from django.db import models
+from django.db import models, router, transaction
 from django.utils import timezone
 from django.contrib.auth.hashers import make_password, check_password
 
@@ -12,6 +12,11 @@ class SecretNote(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     has_password = models.BooleanField(default=False)
     password_hash = models.CharField(max_length=255, null=True, blank=True)
+
+    def save(self, *args, **kwargs):
+        database = kwargs.get("using") or router.db_for_write(type(self), instance=self)
+        with transaction.atomic(using=database):
+            super().save(*args, **kwargs)
 
     def set_password(self, raw_password):
         """Hash and store the password"""

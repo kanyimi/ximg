@@ -10,6 +10,11 @@ import zipfile
 import os
 import uuid
 import mimetypes
+import logging
+from django.utils.translation import gettext as _
+from .uploads import save_upload
+
+logger = logging.getLogger(__name__)
 from django.views.decorators.cache import never_cache
 from django.utils.crypto import salted_hmac
 from django.urls import reverse
@@ -38,6 +43,11 @@ MAX_SECTION_SIZE_BYTES = MAX_SECTION_SIZE_MB * 1024 * 1024
 #         )
 #
 #     import mimetypes
+import logging
+from django.utils.translation import gettext as _
+from .uploads import save_upload
+
+logger = logging.getLogger(__name__)
 #
 #     content_type, _ = mimetypes.guess_type(
 #         stored_file.original_name
@@ -165,132 +175,41 @@ def create_section_and_upload(request):
                 and len(files) > 1
             )
 
+            try:
+                sections, batch_id = save_upload(sform, files, multi_upload)
+            except Exception:
+                logger.exception("Upload failed and was rolled back")
+                error = _("Upload failed. No files were added. Please try again.")
+                if is_ajax:
+                    return JsonResponse({"status": "error", "message": error}, status=500)
+                messages.error(request, error)
+                return redirect("photohostapp:create")
+
+            for section in sections:
+                if section.is_password_protected:
+                    request.session[section_access_key(section)] = section_access_signature(section)
+
             if multi_upload:
-
-                batch_id = uuid.uuid4()
-
-                for f in files:
-
-                    # Create an independent section for this file.
-                    section = sform.save(commit=False)
-
-                    # Each file belongs to the same upload batch.
-                    section.pk = None
-                    section.batch_id = batch_id
-
-                    # Generate a separate slug for every section.
-                    section.slug = ""
-
-                    section.save()
-
-                    # Process file and remove EXIF metadata.
-                    processed_name, content = (
-                        remove_exif_and_get_file(f)
-                    )
-
-                    sf = StoredFile(section=section)
-
-                    sf.file.save(
-                        f.name,
-                        content,
-                        save=True
-                    )
-
-                    if section.keep_original_filenames:
-                        sf.original_name = os.path.basename(f.name)
-                    else:
-                        sf.original_name = os.path.basename(
-                            sf.file.name
-                        )
-
-                    sf.save(update_fields=["original_name"])
-
-                    # Allow the uploader to open their newly
-                    # created password-protected sections.
-                    if section.is_password_protected:
-                        request.session[
-                            section_access_key(section)
-                        ] = section_access_signature(section)
-
-                # Restrict the batch results page to this session.
-                request.session[
-                    f"multi_upload_batch_{batch_id}"
-                ] = True
-
+                request.session[f"multi_upload_batch_{batch_id}"] = True
                 redirect_url = reverse(
                     "photohostapp:multi_upload_detail",
-                    kwargs={"batch_id": batch_id}
+                    kwargs={"batch_id": batch_id},
                 )
-
-                if is_ajax:
-                    return JsonResponse({
-                        "status": "success",
-                        "message": (
-                            "Files uploaded into independent "
-                            "sections successfully."
-                        ),
-                        "redirect_url": redirect_url
-                    })
-
-                messages.success(
-                    request,
-                    "Files uploaded into independent sections."
+                success = "Files uploaded into independent sections successfully."
+            else:
+                redirect_url = reverse(
+                    "photohostapp:section_detail",
+                    kwargs={"slug": sections[0].slug},
                 )
-
-                return redirect(redirect_url)
-
-            # =====================================
-            # NORMAL UPLOAD: ONE SECTION
-            # =====================================
-
-            section = sform.save()
-
-            for f in files:
-
-                processed_name, content = (
-                    remove_exif_and_get_file(f)
-                )
-
-                sf = StoredFile(section=section)
-
-                sf.file.save(
-                    f.name,
-                    content,
-                    save=True
-                )
-
-                if section.keep_original_filenames:
-                    sf.original_name = os.path.basename(f.name)
-                else:
-                    sf.original_name = os.path.basename(
-                        sf.file.name
-                    )
-
-                sf.save(update_fields=["original_name"])
-
-            # Allow the uploader to open their new section.
-            if section.is_password_protected:
-                request.session[
-                    section_access_key(section)
-                ] = section_access_signature(section)
-
-            redirect_url = reverse(
-                "photohostapp:section_detail",
-                kwargs={"slug": section.slug}
-            )
+                success = "Files uploaded successfully."
 
             if is_ajax:
                 return JsonResponse({
                     "status": "success",
-                    "message": "Files uploaded successfully.",
-                    "redirect_url": redirect_url
+                    "message": success,
+                    "redirect_url": redirect_url,
                 })
-
-            messages.success(
-                request,
-                "Files uploaded successfully."
-            )
-
+            messages.success(request, success)
             return redirect(redirect_url)
 
         # =====================================

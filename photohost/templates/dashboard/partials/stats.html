@@ -14,6 +14,12 @@
     </form>
   </div>
 
+  <p class="dash-help">
+    {% translate "Activity totals use the selected dates. Available counts show all unexpired content now, regardless of those dates." %}
+    {% translate "Date filter timezone:" %} {{ statistics_timezone }}.
+    {% translate "Inventory updated:" %} {{ inventory_as_of|date:"Y-m-d H:i:s T" }}.
+  </p>
+
  <div class="stats-dashboard">
 
   <!-- Files -->
@@ -38,7 +44,7 @@
 
         <div class="stats-item-content">
           <div class="stats-item-label">
-            {% translate "Total uploaded" %}
+            {% translate "Uploaded in period" %}
           </div>
 
           <div class="stats-item-value">
@@ -54,7 +60,7 @@
 
         <div class="stats-item-content">
           <div class="stats-item-label">
-            {% translate "Available" %}
+            {% translate "Available now" %}
           </div>
 
           <div class="stats-item-value">
@@ -70,7 +76,7 @@
 
         <div class="stats-item-content">
           <div class="stats-item-label">
-            {% translate "Deleted" %}
+            {% translate "Deleted in period" %}
           </div>
 
           <div class="stats-item-value">
@@ -111,7 +117,7 @@
       <div class="stats-item-content">
 
         <div class="stats-item-label">
-          {% translate "Total created" %}
+          {% translate "Created in period" %}
         </div>
 
         <div class="stats-item-value">
@@ -133,7 +139,7 @@
       <div class="stats-item-content">
 
         <div class="stats-item-label">
-          {% translate "Available" %}
+          {% translate "Available now" %}
         </div>
 
         <div class="stats-item-value">
@@ -155,7 +161,7 @@
       <div class="stats-item-content">
 
         <div class="stats-item-label">
-          {% translate "Deleted" %}
+          {% translate "Deleted in period" %}
         </div>
 
         <div class="stats-item-value">
@@ -177,7 +183,7 @@
       <div class="stats-item-content">
 
         <div class="stats-item-label">
-          {% translate "Password protected" %}
+          {% translate "Password protected now" %}
         </div>
 
         <div class="stats-item-value">
@@ -216,7 +222,7 @@
 
         <div class="stats-item-content">
           <div class="stats-item-label">
-            {% translate "Total created" %}
+            {% translate "Created in period" %}
           </div>
 
           <div class="stats-item-value">
@@ -232,7 +238,7 @@
 
         <div class="stats-item-content">
           <div class="stats-item-label">
-            {% translate "Available" %}
+            {% translate "Available now" %}
           </div>
 
           <div class="stats-item-value">
@@ -248,7 +254,7 @@
 
         <div class="stats-item-content">
           <div class="stats-item-label">
-            {% translate "Deleted" %}
+            {% translate "Deleted in period" %}
           </div>
 
           <div class="stats-item-value">

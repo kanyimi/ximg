@@ -9,3 +9,5 @@ ssl/*
 ximg/commit_log.txt
 /dashboard/migrations
 /staticfiles/admin/
+# Local backups
+/backups/

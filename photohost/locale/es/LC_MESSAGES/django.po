@@ -1079,3 +1079,113 @@ msgstr "Copiar al Portapapeles"
 
 #~ msgid "Scan coordinates on pictures"
 #~ msgstr "Escanear coordenadas en imágenes"
+
+
+#: templates/photohostapp/upload.html
+msgid "Private file sharing"
+msgstr "Intercambio privado de archivos"
+
+
+#: templates/photohostapp/upload.html
+msgid "Your files."
+msgstr "Tus archivos."
+
+
+#: templates/photohostapp/upload.html
+msgid "A little more private."
+msgstr "Un poco más de privacidad."
+
+
+#: templates/photohostapp/upload.html
+msgid "Upload, store, and share. A simple space for your files, with privacy built in."
+msgstr "Sube, guarda y comparte. Un espacio sencillo para tus archivos, con privacidad integrada."
+
+
+#: templates/photohostapp/upload.html
+msgid "A space for every file"
+msgstr "Un espacio para cada archivo"
+
+
+#: templates/photohostapp/upload.html
+msgid "Drop it here"
+msgstr "Suelta tus archivos aquí"
+
+
+#: templates/photohostapp/upload.html
+msgid "Choose your files or drag them into your upload space."
+msgstr "Elige tus archivos o arrástralos al área de carga."
+
+
+#: templates/photohostapp/upload.html
+msgid "Make it private"
+msgstr "Protege tu privacidad"
+
+
+#: templates/photohostapp/upload.html
+msgid "Choose when files expire and protect your section with a password."
+msgstr "Elige cuándo caducan los archivos y protege tu sección con una contraseña."
+
+
+#: templates/photohostapp/upload.html
+msgid "Share simply"
+msgstr "Comparte fácilmente"
+
+
+#: templates/photohostapp/upload.html
+msgid "One link brings your files together. Ready when you are."
+msgstr "Todos tus archivos en un solo enlace. Comparte cuando quieras."
+
+
+#: dashboard/statistics-interface
+msgid "Activity totals use the selected dates. Available counts show all unexpired content now, regardless of those dates."
+msgstr "Los totales de actividad corresponden a las fechas seleccionadas. Las cantidades disponibles incluyen todo el contenido que no ha caducado, independientemente de esas fechas."
+
+
+#: dashboard/statistics-interface
+msgid "Date filter timezone:"
+msgstr "Zona horaria del filtro de fechas:"
+
+
+#: dashboard/statistics-interface
+msgid "Inventory updated:"
+msgstr "Disponibilidad actualizada:"
+
+
+#: dashboard/statistics-interface
+msgid "Uploaded in period"
+msgstr "Subidos en el período"
+
+
+#: dashboard/statistics-interface
+msgid "Created in period"
+msgstr "Creados en el período"
+
+
+#: dashboard/statistics-interface
+msgid "Deleted in period"
+msgstr "Eliminados en el período"
+
+
+#: dashboard/statistics-interface
+msgid "Available now"
+msgstr "Disponibles ahora"
+
+
+#: dashboard/statistics-interface
+msgid "Password protected now"
+msgstr "Protegidos con contraseña ahora"
+
+
+#: dashboard/statistics-interface
+msgid "Loading dashboard data..."
+msgstr "Cargando datos del panel..."
+
+
+#: dashboard/statistics-interface
+msgid "Unable to load dashboard data. Please try again."
+msgstr "No se han podido cargar los datos del panel. Inténtalo de nuevo."
+
+
+#: dashboard/statistics-interface
+msgid "Upload failed. No files were added. Please try again."
+msgstr "La carga ha fallado. No se ha añadido ningún archivo. Inténtalo de nuevo."

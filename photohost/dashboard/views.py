@@ -28,6 +28,8 @@ from django.views.decorators.http import require_GET
 from django.core.paginator import Paginator
 from django.views.decorators.http import require_POST
 from django.db import transaction
+from .statistics import content_statistics
+from photohostapp.lifecycle import available_sections as active_sections
 def _parse_range(request):
     """
     Accepts:
@@ -321,72 +323,7 @@ def stats_partial(request):
 
     start_dt, end_dt = _dt_bounds(start, end)
 
-    #
-    # FILES
-    #
-    file_stats = DashboardContentStat.objects.filter(
-        content_type=DashboardContentStat.CONTENT_FILE,
-        created_at__gte=start_dt,
-        created_at__lt=end_dt,
-    )
-
-    files_total = file_stats.count()
-
-    files_available = StoredFile.objects.filter(
-        uploaded_at__gte=start_dt,
-        uploaded_at__lt=end_dt,
-    ).count()
-
-    files_deleted = file_stats.filter(
-        deleted_at__isnull=False,
-    ).count()
-
-    #
-    # SECTIONS
-    #
-    section_stats = DashboardContentStat.objects.filter(
-        content_type=DashboardContentStat.CONTENT_SECTION,
-        created_at__gte=start_dt,
-        created_at__lt=end_dt,
-    )
-
-    sections_total = section_stats.count()
-
-    available_sections = Section.objects.filter(
-        created_at__gte=start_dt,
-        created_at__lt=end_dt,
-    )
-
-    sections_available = available_sections.count()
-
-    sections_deleted = section_stats.filter(
-        deleted_at__isnull=False,
-    ).count()
-
-    # NEW: Password-protected sections
-    sections_password_protected = available_sections.exclude(
-        password_hash=""
-    ).count()
-
-    #
-    # NOTES
-    #
-    note_stats = DashboardContentStat.objects.filter(
-        content_type=DashboardContentStat.CONTENT_NOTE,
-        created_at__gte=start_dt,
-        created_at__lt=end_dt,
-    )
-
-    notes_total = note_stats.count()
-
-    notes_available = SecretNote.objects.filter(
-        created_at__gte=start_dt,
-        created_at__lt=end_dt,
-    ).count()
-
-    notes_deleted = note_stats.filter(
-        deleted_at__isnull=False,
-    ).count()
+    content_stats = content_statistics(start_dt, end_dt)
 
     #
     # VISITORS
@@ -411,18 +348,7 @@ def stats_partial(request):
             "start": start,
             "end": end,
 
-            "files_total": files_total,
-            "files_available": files_available,
-            "files_deleted": files_deleted,
-
-            "sections_total": sections_total,
-            "sections_available": sections_available,
-            "sections_deleted": sections_deleted,
-            "sections_password_protected": sections_password_protected,
-
-            "notes_total": notes_total,
-            "notes_available": notes_available,
-            "notes_deleted": notes_deleted,
+            **content_stats,
 
             "visitors_count": visitors_count,
 
@@ -468,7 +394,9 @@ def download_file(request, slug, file_id):
 def files_partial(request):
     q = (request.GET.get("q") or "").strip()
 
-    qs = StoredFile.objects.select_related("section").order_by("-uploaded_at")
+    qs = StoredFile.objects.select_related("section").filter(
+        section_id__in=active_sections().values("pk")
+    ).order_by("-uploaded_at")
 
     q_date = _parse_ddmmyyyy(q)
 
@@ -484,10 +412,7 @@ def files_partial(request):
                 Q(file__icontains=q)
             )
 
-    # Exclude expired sections (python-side)
-    valid_files = [f for f in qs if not f.section.is_expired()]
-
-    paginator = Paginator(valid_files, 20)
+    paginator = Paginator(qs, 20)
     page_number = request.GET.get("page") or 1
     page_obj = paginator.get_page(page_number)
 
@@ -503,10 +428,7 @@ def sections_partial(request):
     q = (request.GET.get("q") or "").strip()
     q_low = q.lower()
 
-    qs = Section.objects.all().order_by("-created_at")
-
-    # Exclude expired (python-side)
-    sections = [s for s in qs if not s.is_expired()]
+    sections = active_sections().order_by("-created_at")
 
     if q:
         q_date = _parse_ddmmyyyy(q)

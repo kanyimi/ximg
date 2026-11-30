@@ -4,12 +4,15 @@
   const toggle = document.getElementById("dashToggle");
   const navLinks = document.querySelectorAll(".dash-nav .dash-link[data-route]");
 
+  const dashboardBase = new URL(shell.dataset.baseUrl, window.location.origin);
+  let latestRouteRequest = 0;
+
   const partialMap = {
-    stats: "/dashboard/partials/stats/",
-    sections: "/dashboard/partials/sections/",
-    files: "/dashboard/partials/files/",
-    secret_notes: "/dashboard/partials/secret-notes/",
-    twofa: "/dashboard/partials/2fa/",
+    stats: "partials/stats/",
+    sections: "partials/sections/",
+    files: "partials/files/",
+    secret_notes: "partials/secret-notes/",
+    twofa: "partials/2fa/",
   };
 
   function setActive(route) {
@@ -19,56 +22,72 @@
   }
 
   function prettyUrlFor(route) {
-    if (route === "stats") return "/dashboard/stats/";
-    if (route === "sections") return "/dashboard/sections/";
-    if (route === "files") return "/dashboard/files/";
-    if (route === "secret_notes") return "/dashboard/secret-notes/";
-    if (route === "twofa") return "/dashboard/2fa/";
-    return "/dashboard/stats/";
+    const paths = {
+      stats: "stats/",
+      sections: "sections/",
+      files: "files/",
+      secret_notes: "secret-notes/",
+      twofa: "2fa/",
+    };
+    return new URL(paths[route] || "stats/", dashboardBase);
+  }
+
+  function showRouteMessage(message, isError = false) {
+    const element = document.createElement("div");
+    element.className = isError ? "dash-error" : "dash-loading";
+    element.setAttribute("role", isError ? "alert" : "status");
+    element.textContent = message;
+    content.replaceChildren(element);
   }
 
   async function loadRoute(route, params = {}, push = true) {
+    // Guard both response headers and body: an older request can finish either
+    // stage after a newer request has already rendered.
+    const requestId = ++latestRouteRequest;
     const partial = partialMap[route];
     if (!partial) {
-      content.innerHTML = `<div class="dash-error">Unknown route: ${route}</div>`;
+      showRouteMessage(shell.dataset.errorMessage, true);
       return;
     }
 
-    const url = new URL(partial, window.location.origin);
-    Object.entries(params).forEach(([k, v]) => {
-      if (v !== undefined && v !== null && String(v).length) {
-        url.searchParams.set(k, v);
+    const url = new URL(partial, dashboardBase);
+    Object.entries(params).forEach(([key, value]) => {
+      if (value !== undefined && value !== null && String(value).length) {
+        url.searchParams.set(key, value);
       }
     });
 
     setActive(route);
-    content.innerHTML = `<div class="dash-loading">Loading...</div>`;
-
-    const res = await fetch(url.toString(), {
-      headers: { "X-Requested-With": "XMLHttpRequest" },
-      credentials: "same-origin",
-    });
-
-    if (!res.ok) {
-      content.innerHTML = `<div class="dash-error">Failed to load (${res.status}).</div>`;
-      return;
-    }
-
-    content.innerHTML = await res.text();
-
-    if (push) {
-      const newUrl = new URL(prettyUrlFor(route), window.location.origin);
-
-      Object.entries(params).forEach(([k, v]) => {
-        if (v !== undefined && v !== null && String(v).length) {
-          newUrl.searchParams.set(k, v);
-        }
+    showRouteMessage(shell.dataset.loadingMessage);
+    try {
+      const response = await fetch(url.toString(), {
+        headers: { "X-Requested-With": "XMLHttpRequest" },
+        credentials: "same-origin",
       });
+      const html = await response.text();
+      if (requestId !== latestRouteRequest) return;
 
-      history.pushState({ route, params }, "", newUrl.toString());
+      if (!response.ok) {
+        showRouteMessage(shell.dataset.errorMessage, true);
+        return;
+      }
+      content.innerHTML = html;
+
+      if (push) {
+        const newUrl = prettyUrlFor(route);
+        Object.entries(params).forEach(([key, value]) => {
+          if (value !== undefined && value !== null && String(value).length) {
+            newUrl.searchParams.set(key, value);
+          }
+        });
+        history.pushState({ route, params }, "", newUrl.toString());
+      }
+      wireDynamicForms(route);
+    } catch (error) {
+      if (requestId === latestRouteRequest) {
+        showRouteMessage(shell.dataset.errorMessage, true);
+      }
     }
-
-    wireDynamicForms(route);
   }
 
   function getCsrfToken() {

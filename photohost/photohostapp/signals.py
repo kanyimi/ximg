@@ -1,28 +1,26 @@
+"""Fallback expiry cleanup when a section is saved."""
 
-from django.db.models.signals import pre_save, post_save
-from django.dispatch import receiver
-from django.db import transaction
-from django.utils import timezone
-from .models import Section
 import logging
+
+from django.db.models.signals import pre_save
+from django.dispatch import receiver
+
+from .models import Section
 
 logger = logging.getLogger(__name__)
 
 
 @receiver(pre_save, sender=Section)
-def cleanup_expired_on_save(sender, instance, **kwargs):
-    """Delete expired sections before saving new ones"""
-    # Run cleanup in the background
-    from django.db import connection
-    with connection.cursor() as cursor:
-        # Find and delete expired sections
-        expired_ids = []
-        for section in Section.objects.all():
-            if section.is_expired():
-                expired_ids.append(section.id)
+def cleanup_expired_on_save(sender, instance, raw=False, **kwargs):
+    if raw:
+        return
 
-        if expired_ids:
-            Section.objects.filter(id__in=expired_ids).delete()
-            logger.info(f"Cleaned up {len(expired_ids)} expired sections")
+    from .lifecycle import expired_sections
 
-
+    expired = expired_sections().using(kwargs.get("using", "default"))
+    if instance.pk:
+        expired = expired.exclude(pk=instance.pk)
+    _, deleted = expired.delete()
+    count = deleted.get("photohostapp.Section", 0)
+    if count:
+        logger.info("Cleaned up %s expired sections", count)

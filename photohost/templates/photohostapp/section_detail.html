@@ -120,17 +120,17 @@
                         {% if f.is_text %}
 
                             <!-- TXT FILE -->
-                            <i class="fa-solid fa-file-lines file-icon"></i>
+                            <img class="file-icon premium-file-icon" src="{% static 'premium/file.svg' %}" alt="">
 
                         {% elif f.is_pdf %}
 
                             <!-- PDF FILE -->
-                            <i class="fa-solid fa-file-pdf file-icon pdf-file-icon"></i>
+                            <img class="file-icon premium-file-icon" src="{% static 'premium/file.svg' %}" alt="">
 
                         {% else %}
 
                             <!-- OTHER FILE TYPES -->
-                            <i class="fa-solid fa-file file-icon"></i>
+                            <img class="file-icon premium-file-icon" src="{% static 'premium/file.svg' %}" alt="">
 
                         {% endif %}
 

@@ -38,10 +38,10 @@ def cleanup_expired_on_save(sender, instance, **kwargs):
 
 @receiver(post_save, sender=StoredFile)
 def track_stored_file_created(sender, instance, created, **kwargs):
-    if not created:
+    if not created or kwargs.get("raw", False):
         return
 
-    DashboardContentStat.objects.get_or_create(
+    DashboardContentStat.objects.using(kwargs.get("using", "default")).get_or_create(
         content_type=DashboardContentStat.CONTENT_FILE,
         object_id=str(instance.pk),
         defaults={
@@ -52,7 +52,7 @@ def track_stored_file_created(sender, instance, created, **kwargs):
 
 @receiver(pre_delete, sender=StoredFile)
 def track_stored_file_deleted(sender, instance, **kwargs):
-    stat, _ = DashboardContentStat.objects.get_or_create(
+    stat, _ = DashboardContentStat.objects.using(kwargs.get("using", "default")).get_or_create(
         content_type=DashboardContentStat.CONTENT_FILE,
         object_id=str(instance.pk),
         defaults={
@@ -66,10 +66,10 @@ def track_stored_file_deleted(sender, instance, **kwargs):
 
 @receiver(post_save, sender=Section)
 def track_section_created(sender, instance, created, **kwargs):
-    if not created:
+    if not created or kwargs.get("raw", False):
         return
 
-    DashboardContentStat.objects.get_or_create(
+    DashboardContentStat.objects.using(kwargs.get("using", "default")).get_or_create(
         content_type=DashboardContentStat.CONTENT_SECTION,
         object_id=str(instance.pk),
         defaults={
@@ -80,7 +80,7 @@ def track_section_created(sender, instance, created, **kwargs):
 
 @receiver(pre_delete, sender=Section)
 def track_section_deleted(sender, instance, **kwargs):
-    stat, _ = DashboardContentStat.objects.get_or_create(
+    stat, _ = DashboardContentStat.objects.using(kwargs.get("using", "default")).get_or_create(
         content_type=DashboardContentStat.CONTENT_SECTION,
         object_id=str(instance.pk),
         defaults={
@@ -94,10 +94,10 @@ def track_section_deleted(sender, instance, **kwargs):
 
 @receiver(post_save, sender=SecretNote)
 def track_secret_note_created(sender, instance, created, **kwargs):
-    if not created:
+    if not created or kwargs.get("raw", False):
         return
 
-    DashboardContentStat.objects.get_or_create(
+    DashboardContentStat.objects.using(kwargs.get("using", "default")).get_or_create(
         content_type=DashboardContentStat.CONTENT_NOTE,
         object_id=str(instance.pk),
         defaults={
@@ -108,7 +108,7 @@ def track_secret_note_created(sender, instance, created, **kwargs):
 
 @receiver(pre_delete, sender=SecretNote)
 def track_secret_note_deleted(sender, instance, **kwargs):
-    stat, _ = DashboardContentStat.objects.get_or_create(
+    stat, _ = DashboardContentStat.objects.using(kwargs.get("using", "default")).get_or_create(
         content_type=DashboardContentStat.CONTENT_NOTE,
         object_id=str(instance.pk),
         defaults={

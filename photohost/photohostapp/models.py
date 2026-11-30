@@ -1,4 +1,4 @@
-from django.db import models
+from django.db import models, router, transaction
 from django.utils import timezone
 from django.utils.crypto import get_random_string
 import uuid
@@ -20,7 +20,9 @@ class Section(models.Model):
     def save(self, *args, **kwargs):
         if not self.slug:
             self.slug = get_random_string(8)
-        super().save(*args, **kwargs)
+        database = kwargs.get("using") or router.db_for_write(type(self), instance=self)
+        with transaction.atomic(using=database):
+            super().save(*args, **kwargs)
 
     @property
     def is_password_protected(self):
@@ -72,6 +74,11 @@ class StoredFile(models.Model):
     file = models.FileField(upload_to=upload_to)
     uploaded_at = models.DateTimeField(auto_now_add=True)
     coordinates = models.CharField(max_length=100, blank=True, null=True)
+
+    def save(self, *args, **kwargs):
+        database = kwargs.get("using") or router.db_for_write(type(self), instance=self)
+        with transaction.atomic(using=database):
+            super().save(*args, **kwargs)
 
     def __str__(self):
         return self.original_name

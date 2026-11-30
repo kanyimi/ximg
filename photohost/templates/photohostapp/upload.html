@@ -9,6 +9,26 @@
 <link rel="stylesheet" href="{% static 'photohostapp/css/upload.css' %}">
 {% endblock %}
 {% block content %}
+<section class="storage-hero" aria-labelledby="storage-title">
+    <div class="storage-hero__copy">
+        <span class="eyebrow">XIMG / {% translate "Private file sharing" %}</span>
+        <h1 id="storage-title">{% translate "Your files." %}<br><span>{% translate "A little more private." %}</span></h1>
+        <p>{% translate "Upload, store, and share. A simple space for your files, with privacy built in." %}</p>
+    </div>
+    <div class="storage-scene" aria-hidden="true">
+        <span class="scene-orbit"></span>
+        <img class="scene-folder" src="{% static 'premium/folder.svg' %}" alt="">
+        <img class="scene-shield" src="{% static 'premium/shield.svg' %}" alt="">
+        <img class="scene-file" src="{% static 'premium/file.svg' %}" alt="">
+        <span class="scene-label">{% translate "A space for every file" %}</span>
+    </div>
+</section>
+<div class="upload-workspace">
+<aside class="storage-benefits">
+    <div class="benefit"><img src="{% static 'premium/upload.svg' %}" alt=""><div><h2>{% translate "Drop it here" %}</h2><p>{% translate "Choose your files or drag them into your upload space." %}</p></div></div>
+    <div class="benefit"><img src="{% static 'premium/shield.svg' %}" alt=""><div><h2>{% translate "Make it private" %}</h2><p>{% translate "Choose when files expire and protect your section with a password." %}</p></div></div>
+    <div class="benefit"><img src="{% static 'premium/link.svg' %}" alt=""><div><h2>{% translate "Share simply" %}</h2><p>{% translate "One link brings your files together. Ready when you are." %}</p></div></div>
+</aside>
 <div class="container-fluid" xmlns="http://www.w3.org/1999/html">
     <!-- Upload Form Card -->
     <div class="card" style="max-width:100%;">
@@ -66,7 +86,7 @@
             <fieldset class="mb-4">
 
                 <div class="quick-upload" id="dropZone">
-                    <i class="fa-solid fa-cloud-upload-alt fa-3x mb-3" style="color:#227851;"></i>
+                    <img class="upload-illustration" src="{% static 'premium/upload.svg' %}" alt="">
                     <br>
                     <!-- Hidden file input -->
                     <input type="file" id="fileInput" name="files" multiple required style="display: none;">
@@ -228,6 +248,7 @@
             </h6>
         </form>
     </div>
+</div>
 </div>
 {% include "includes/supported_files_modal.html" %}
 {% endblock %}
