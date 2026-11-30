@@ -7,7 +7,6 @@ media/*
 server/*
 ssl/*
 ximg/commit_log.txt
-/staticfiles/admin/
 # Local backups
 /backups/
 
