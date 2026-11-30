@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 144" fill="none">
-  <ellipse cx="64" cy="125" rx="48" ry="10" fill="#c6a476" opacity=".2"/>
-  <path d="m12 110 52-30 52 30v9l-52 30-52-30Z" fill="#d6b68d"/>
-  <path d="m12 110 52-30 52 30-52 30Z" fill="#fff9ed" stroke="#eddbc2"/>
-  <path d="m64 23 30 17v31c0 21-30 35-30 35S34 92 34 71V40Z" fill="#286c49"/><path d="m64 23 25 20v28c0 15-25 29-25 29L41 84V43Z" fill="#84c99b"/><path d="m50 62 10 10 19-24" fill="none" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="28pt" height="28pt" viewBox="0 0 28 28" version="1.1">
+<g id="surface747">
+<path style=" stroke:none;fill-rule:evenodd;fill:rgb(13.333334%,47.058824%,31.764707%);fill-opacity:1;" d="M 14 28 C 6.269531 28 0 21.730469 0 14 C 0 6.269531 6.269531 0 14 0 C 21.730469 0 28 6.269531 28 14 C 28 21.730469 21.730469 28 14 28 Z M 12.351562 16.996094 L 8.480469 13.121094 L 7 14.601562 L 11.367188 18.972656 C 11.628906 19.234375 11.984375 19.382812 12.355469 19.382812 C 12.726562 19.382812 13.082031 19.234375 13.347656 18.972656 L 21.679688 10.644531 L 20.191406 9.15625 Z M 12.351562 16.996094 "/>
+</g>
 </svg>

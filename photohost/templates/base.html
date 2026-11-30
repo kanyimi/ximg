@@ -23,28 +23,27 @@
     <meta property="og:locale" content="{% translate 'en_EN' %}">
 
     <link rel="stylesheet" href="{% static 'photohostapp/css/style.css' %}">
-    <link rel="icon"  href="{% static 'premium/folder.svg' %}">
+    <link rel="icon"  href="{% static 'source/Favicon.svg' %}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
     {% block extra_css %}{% endblock %}
-    <link rel="stylesheet" href="{% static 'premium/theme.css' %}">
 </head>
-<body class="ximg-premium {% block body_class %}{% endblock %}">
+<body>
 
 <ul class="nav-links nav-links--center-donate">
   <li class="nav-first">
         <a href="{% url 'photohostapp:create' %}"
            style="display: inline-flex; align-items: center; gap: 6px; font-size: 30px;">
-          <img src="{% static 'premium/folder.svg' %}"
-               alt="XIMG"
+          <img src="{% static 'source/Favicon.svg' %}"
+               alt="Tor"
                style="height:44px; width:auto;">
-          <span class="brand-word">ximg<span>.</span></span>
+          img
         </a>
   </li>
 
@@ -121,10 +120,9 @@
 <div class="footer">
     <footer class="site-footer">
         <div>
-                <a href="#ximgMirrorsModal"
+                <a href="#"
                    data-bs-toggle="modal"
                    data-bs-target="#ximgMirrorsModal"
-                   aria-controls="ximgMirrorsModal"
                    class="mirrors-link">
                     <i class="fa fa-link"></i>
                     <b><span>{% translate "All mirrors of" %} ximg</span></b>
@@ -134,11 +132,9 @@
     </footer>
 </div>
 
-</div>
 
 {% include "includes/ximg_mirrors_modal.html" %}
 <script src="{% static 'photohostapp/js/main1.js' %}?v=1.0.3"></script>
-<script src="{% static 'premium/navigation.js' %}" defer></script>
 {% block extra_js %}{% endblock %}
 <script>
   setTimeout(() => {
