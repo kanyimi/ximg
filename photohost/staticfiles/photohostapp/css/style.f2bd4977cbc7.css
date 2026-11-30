@@ -1,0 +1,891 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+* {
+  box-sizing: border-box;
+   font-family: inherit;
+}
+html{
+  font-family: 'Inter', Arial, Helvetica, sans-serif !important;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: 'Inter', Arial, Helvetica, sans-serif !important;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+
+  z-index: -1;
+}
+
+/* main.css or upload.css */
+h1, h2, h3, h4 {
+  font-weight: 600 !important;
+}
+
+p {
+  font-weight: 400 !important;
+}
+
+
+/* nav UL */
+.nav-links {
+    list-style: none;
+    padding: 0 160px;
+    margin: 20px 30px 30px 30px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    max-width:100%;
+
+}
+
+.nav-links li {
+    margin: 0;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #227851;
+    font-weight: 500;
+    padding: 8px 12px; /* adds a hoverable area */
+    border-radius: 5px;
+    transition: all 0.3s ease; /* smooth hover */
+}
+
+.nav-links a:hover {
+    background-color: #227851;
+    color: #fff;
+    transform: scale(1.05); /* subtle zoom effect */
+}
+.nav-links li.nav-first {
+      margin-right: auto;
+}
+
+@media (max-width: 768px) {
+    .nav-links li:first-child {
+        margin-right: 10px;
+    }
+}
+.nav-lang select {
+  border: none;
+  background: transparent;
+  font-size: 16px;
+  cursor: pointer;
+  color: inherit;
+  outline: none;
+  padding: 0;
+}
+
+.nav-lang select option {
+  color: #000;
+}
+.container-fluid {
+  position: relative;
+ /* background: rgb(158, 207, 212); /* semi-transparent white */
+  width: 1000px;
+  padding: 25px 30px;
+  margin: 20px auto;
+  border-radius: 12px;
+}
+.container-fluid1 {
+  position: relative;
+  width: 100%;
+  max-width: 1000px;
+  padding: 24px 16px;
+  margin: 20px auto;
+  border-radius: 12px;
+  display: flex;
+  justify-content:center;
+
+}
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 24px;
+  color: #333;
+}
+
+fieldset {
+  border: none;
+  margin-bottom: 20px;
+  padding: 0;
+}
+
+legend {
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #555;
+}
+
+p {
+  margin: 0 0 10px;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="file"] {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+input:focus {
+  border-color: #6c8cff;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(108,140,255,0.1);
+}
+
+button {
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  max-width:100%;
+  transition: background 0.2s ease;
+}
+
+button:hover {
+  background: #F6F0D7;
+}
+
+.hint {
+  font-size: 12px;
+  color: #888;
+  margin-top: -5px;
+  margin-bottom: 10px;
+}
+
+
+
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 60px 20px;
+    color: white;
+    border-radius: 10px;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* Card Styling */
+.card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    margin: 0 auto 30px;
+    padding: 25px;
+    background: rgb(186, 223, 219);
+    width: 1000px;
+    height: 328px;
+}
+
+/* Quick Upload Area */
+.quick-upload {
+    border: 2px dashed #28a745;
+    border-radius: 15px;
+    padding: 40px;
+    text-align: center;
+    background: #EBF4DD;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+.quick-upload:hover {
+    background: #e9ecef;
+    border-color: #218838;
+}
+
+/* Select Files Button */
+.btn-select-files {
+    display: inline-block;
+    background: #227851;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.3s;
+    text-align: center;
+    margin-top: 15px;
+}
+.btn-select-files i {
+    margin-right: 8px;
+}
+.btn-select-files:hover {
+    background: ##008040;
+}
+
+/* File Type Badges */
+.file-types {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 20px;
+}
+.file-type-badge {
+    background: #e9ecef;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+/* Form Hint */
+.hint {
+    font-size: 0.85rem;
+    color: #6c757d;
+    margin-top: 5px;
+}
+
+/* Submit Button */
+button[type="submit"] {
+    background: #227851;
+    color: white;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    max-width:100%;
+    transition: background 0.3s;
+}
+button[type="submit"]:hover {
+    background: #764ba2;
+}
+
+
+.text-success {
+    color: #28a745;
+}
+
+#dropZone.dragover {
+    background-color: #e6fff0;
+    border-color: #28a745;
+}
+
+.preview-img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+/*
+section detail
+ */
+
+     .section-card {
+        padding: 25px;
+        border-radius: 10px;
+        border: 1px solid #dee2e6;
+         box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        margin-bottom: 30px;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+/* Large desktops / wide screens */
+@media (min-width: 1400px) {
+    .section-card {
+        padding: 32px;
+        max-width: 1320px;
+    }
+}
+
+/* Laptops / normal computers */
+@media (max-width: 1200px) {
+    .section-card {
+        padding: 24px;
+        max-width: 100%;
+    }
+}
+
+/* Tablets */
+@media (max-width: 992px) {
+    .section-card {
+        padding: 20px;
+    }
+}
+
+/* Phones */
+@media (max-width: 576px) {
+    .section-card {
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+    }
+}
+    .section-card h1 {
+        font-size: 2rem;
+        margin-bottom: 10px;
+        color: #333;
+    }
+
+    .section-card p {
+        margin: 5px 0;
+        color: #555;
+    }
+
+    .files-list {
+        list-style: none;
+        padding-left: 0;
+    }
+
+    .files-list li {
+        background: #fff;
+        margin-bottom: 10px;
+        padding: 10px 15px;
+        border-radius: 5px;
+
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: background 0.2s;
+    }
+
+    .files-list li:hover {
+        background: #e9ecef;
+    }
+
+    .files-list a {
+        text-decoration: none;
+       /* color: #0d6efd;*/
+    }
+
+    .files-list a:hover {
+        text-decoration: underline;
+    }
+
+    .download-zip {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 10px 20px;
+        background-color: #227851;
+        color: white;
+        border-radius: 5px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: background 0.3s;
+    }
+
+    .download-zip:hover {
+        background-color: #218838;
+    }
+
+.message {
+  padding: 12px 16px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.message-error,
+.message-danger {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.message-success {
+  background: #d4edda;
+  color: #155724;
+}
+.alert {
+  padding: 12px 16px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+.footer {
+   position: fixed;
+   left: 0;
+   bottom: 0;
+   width: 100%;
+  max-width:100%;
+   color: white;
+   text-align: center;
+   height: 70px;
+   background:white;
+
+}
+.site-footer {
+       margin: 20px 0 0 0;
+}
+
+.mirror-list li {
+    padding: 6px 0;
+    font-size: 14px;
+}
+
+.mirror-list a {
+    text-decoration: none;
+    color: #227851;
+    word-break: break-all;
+}
+
+.mirror-list a:hover {
+    text-decoration: underline;
+}
+
+.mirrors-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    font-size: 14px;
+    color: #000;
+    text-decoration: underline;
+
+    cursor: pointer;
+}
+
+.mirrors-link:hover {
+    color: #227851;
+    text-decoration: underline;
+}
+
+.mirrors-link i {
+    font-size: 14px;
+}
+
+ /* scan modal */
+
+ .scan-modal {
+    border-radius: 14px;
+    border: 3px solid #1e88e5;
+    border-radius: 12px;
+    padding: 20px;
+
+}
+.modal-content {
+    max-width: 900px !important;;
+    width: 95%;
+}
+.beta-text {
+    color: red;
+    font-weight: 600;
+}
+
+.green-text {
+    color: #1b8f3a;
+    font-weight: 600;
+}
+
+.scan-rules li {
+    margin-bottom: 6px;
+}
+.example-row {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    margin: 30px 0;
+}
+
+.example-card {
+    position: relative;
+    width: 170px;
+    height: 240px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #e0e0e0;
+}
+
+.example-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Overlay icon */
+.example-card i {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    font-size: 42px;
+    background: rgba(255,255,255,0.85);
+    border-radius: 50%;
+    padding: 8px;
+}
+
+.example-card.good i {
+    color: #1b8f3a;
+}
+
+.example-card.bad i {
+    color: #e53935;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .example-row {
+        gap: 20px;
+    }
+
+    .example-card {
+        width: 110px;
+        height: 200px;
+    }
+}
+
+.info-tooltip {
+  position: relative;
+  display: inline-block;
+}
+
+.tooltip-text {
+  visibility: hidden;
+  opacity: 0;
+  position: absolute;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #333;
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  transition: opacity 0.2s ease;
+  z-index: 1000;
+}
+
+.info-tooltip:hover .tooltip-text {
+  visibility: visible;
+  opacity: 1;
+}
+
+.section-header{
+  display: flex;
+  flex-direction: column;
+  align-items: center;      /* centers everything */
+  text-align: center;
+  gap: 14px;                /* spacing between h1, copy box, expires */
+  margin-bottom: 18px;      /* spacing before the grid starts */
+}
+
+.section-title{
+  margin: 0;
+}
+
+.copy-url{
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.copy-url-box{
+  position: relative;
+  width: 100%;
+  max-width: 520px;          /* make it a bit wider */
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  padding: 8px 44px 8px 12px; /* right padding for the button */
+  background: #fff;
+}
+
+.copy-url-box input{
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  background: transparent;
+}
+
+.copy-url-box button{
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: #2e7d32;
+  font-size: 18px;
+}
+
+.copy-msg{
+  font-size: 13px;
+  color: #2e7d32;
+}
+
+.expires{
+  margin: 0;
+}
+.section-divider{
+  border: 0;
+  height: 10px;
+  width: 100%;
+  max-width: 1100px;
+  margin: 18px auto 22px;
+
+  /* light green background strip */
+  background: rgba(0, 128, 0, 0.3);
+
+  /* the actual line */
+  position: relative;
+}
+
+.section-divider::after{
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 10px;
+  transform: translateY(-50%);
+  background: linear-gradient(to right, transparent, rgba(34,120,81,0.65), transparent);
+}
+
+/* donate button */
+
+  .nav-donate-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:10px 14px;
+    border-radius:14px;
+    text-decoration:none;
+    font-weight:800;
+    color:#0f172a;
+    border:1px solid rgba(239,68,68,.25);
+    background: rgba(239,68,68,.10);
+    transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+  }
+  .nav-donate-btn:hover{
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px rgba(239,68,68,.18);
+  }
+
+/* Center Donate between first and secure note with equal distance */
+.nav-links.nav-links--center-donate{
+  display: flex;
+  align-items: center;
+  gap: 12px; /* base spacing between items */
+}
+
+/* Make the donate slot expand equally on both sides */
+.nav-links.nav-links--center-donate .nav-mid{
+  flex: 1;                 /* takes remaining space */
+  display: flex;
+  justify-content: center; /* centers the donate button inside that space */
+}
+
+/* Prevent the other items from stretching */
+.nav-links.nav-links--center-donate > li:not(.nav-mid){
+  flex: 0 0 auto;
+}
+
+
+.nav-donate-pill{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+
+  padding: 14px 22px;
+  border-radius: 9999px;                 /* full pill */
+  border: 2px solid #ffd6d6;             /* soft pink border like screenshot */
+  background: #e9e9e9;                   /* light gray */
+  color: #7a7a7a;
+  text-decoration: none;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  line-height: 1;
+
+  /* subtle inset “pressed” look */
+  box-shadow:
+    inset 0 2px 6px rgba(10, 37, 64, 0.22),
+    0 1px 0 rgba(255,255,255,0.8);
+
+  transition: transform 300ms cubic-bezier(.68,-0.55,.27,2.5),
+              background-color 250ms ease,
+              border-color 250ms ease;
+}
+
+.nav-donate-pill:hover{
+  background: #efefef;
+  transform: scale(1.04);
+  border-color: #ffcccc;
+}
+
+.nav-donate-pill:active{
+  transform: scale(1.01);
+}
+
+.nav-donate-heart{
+  fill: #ff6e6e;
+}
+
+/* optional: make it look tighter on small screens */
+@media (max-width: 520px){
+  .nav-donate-pill{
+    font-size: 12px;
+    padding: 12px 18px;
+    border-width: 5px;
+    gap: 10px;
+  }
+  .nav-donate-heart{ width: 24px; height: 24px; }
+}
+
+/* Force pill styling even if other nav/link rules exist */
+ul.nav-links li .nav-donate-pill{
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 14px !important;
+
+  padding: 10px 22px !important;
+  border-radius: 9999px !important;          /* ✅ force radius */
+  border: 4px solid #ffd6d6 !important;      /* ✅ force border */
+  background: #e9e9e9 !important;
+  color: #7a7a7a !important;
+  text-decoration: none !important;
+
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif !important;
+  font-weight: 800 !important;
+  font-size: 20px !important;
+  line-height: 1 !important;
+
+  box-shadow:
+    inset 0 2px 6px rgba(10, 37, 64, 0.22),
+    0 1px 0 rgba(255,255,255,0.8) !important;
+
+  transition: transform 300ms cubic-bezier(.68,-0.55,.27,2.5),
+              background-color 250ms ease,
+              border-color 250ms ease !important;
+}
+
+ul.nav-links li .nav-donate-pill:hover{
+  background: #efefef !important;
+  transform: scale(1.04) !important;
+  border-color: #ffcccc !important;
+}
+
+ul.nav-links li .nav-donate-pill:active{
+  transform: scale(1.01) !important;
+}
+
+ul.nav-links li .nav-donate-pill .nav-donate-heart{
+  fill: #ff6e6e !important;
+}
+
+/* Attention pulse class (JS toggles this every 5s) */
+ul.nav-links li .nav-donate-pill.is-attention{
+  transform: scale(1.04) !important;
+  border-color: #ffcccc !important;
+  background: #efefef !important;
+}
+
+/* Gentle heart beat during attention pulse */
+@keyframes navDonateBeat {
+  0% { transform: scale(1); }
+  15% { transform: scale(1.15); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.15); }
+  60% { transform: scale(1); }
+}
+
+ul.nav-links li .nav-donate-pill.is-attention .nav-donate-heart{
+  animation: navDonateBeat 1.2s infinite;
+}
+
+/* Reduce motion support */
+@media (prefers-reduced-motion: reduce){
+  ul.nav-links li .nav-donate-pill,
+  ul.nav-links li .nav-donate-pill:hover,
+  ul.nav-links li .nav-donate-pill.is-attention{
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+  ul.nav-links li .nav-donate-pill .nav-donate-heart{
+    animation: none !important;
+  }
+}
+
+.donate-cta{
+  display: flex;
+  justify-content: center;   /* center horizontally */
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  text-align: center;
+
+  font-size: 13px;
+  color: rgba(15,23,42,.65);
+  margin-top: 4px;
+}
+
+.donate-cta__link{
+  font-weight: 800;
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(239,68,68,.55);
+  color: #8000d7;
+}
+
+.donate-cta__link:hover{
+  border-bottom-style: solid;
+}
+
+/* --- NAV: mobile fix so brand (img) doesn't get cut off --- */
+@media (max-width: 768px){
+  .nav-links{
+    padding: 0 12px !important;     /* ✅ remove 160px padding */
+    margin: 12px 12px 16px !important;
+    gap: 10px !important;
+    justify-content: space-between; /* ✅ keep left + right visible */
+    flex-wrap: wrap;                /* ✅ allow wrapping if needed */
+  }
+
+  /* don't force big auto spacing on mobile */
+  .nav-links li.nav-first{
+    margin-right: 0 !important;
+  }
+
+  /* donate slot should not steal the whole row */
+  .nav-links.nav-links--center-donate .nav-mid{
+    flex: 0 0 auto !important;
+    width: auto !important;
+    justify-content: center;
+  }
+
+  /* slightly smaller donate pill on mobile */
+  .nav-donate-pill{
+    font-size: 14px !important;
+    padding: 10px 14px !important;
+    border-width: 5px !important;
+    gap: 10px !important;
+  }
+
+  .nav-donate-heart{
+    width: 22px !important;
+    height: 22px !important;
+  }
+}
+
+/* extra-tight phones */
+@media (max-width: 420px){
+  .nav-links{
+    padding: 0 8px !important;
+    margin: 10px 8px 12px !important;
+  }
+
+  /* make brand take full width if it needs to, then donate below */
+  .nav-links li.nav-first{
+    flex: 1 1 100% !important;
+  }
+}
