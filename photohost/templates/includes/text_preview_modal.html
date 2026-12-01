@@ -5,6 +5,8 @@
     id="filePreviewModal"
     class="fp-overlay"
     aria-hidden="true"
+    data-page-loading="{% translate 'Loading more files...' %}"
+    data-page-error="{% translate 'Could not load more files. Please try again.' %}"
 
     data-pdfjs-module="{% static 'vendor/build/pdf.mjs' %}"
     data-pdfjs-worker="{% static 'vendor/build/pdf.worker.mjs' %}"
@@ -210,6 +212,11 @@
                 ></pre>
 
 
+                <!-- Files without a supported preview keep download available. -->
+                <div id="filePreviewUnsupported" class="fp-unsupported" hidden>
+                    <i class="fa-solid fa-file" aria-hidden="true"></i>
+                </div>
+
                 <!-- ERROR MESSAGE -->
                 <div
                     id="filePreviewError"
@@ -256,6 +263,8 @@
             >
                 1 / 1
             </div>
+
+            <span id="filePreviewPageStatus" class="fp-counter" role="status" hidden></span>
 
             <div class="fp-actions">
 

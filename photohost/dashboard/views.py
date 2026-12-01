@@ -1,3 +1,5 @@
+from urllib.parse import urlencode
+from django.urls import reverse
 from datetime import datetime, timedelta
 from django.contrib.auth.decorators import login_required, user_passes_test
 from django.contrib.auth import authenticate, login, logout
@@ -6,6 +8,7 @@ from django.utils import timezone
 from django.http import HttpResponseBadRequest
 from django.db.models import Q
 from photohostapp.models import Section, StoredFile
+from photohostapp.preview import prepare_file_preview
 from secret_notes.models import SecretNote
 from .models import SiteVisit,  ReadOnceNoteRetention, FlaggedSecretNote, DashboardProfile, DashboardContentStat
 from django.http import JsonResponse
@@ -362,33 +365,54 @@ def secret_notes_page(request):
 
 
 @require_GET
+@dashboard_2fa_required
 def preview_file(request, slug, file_id):
-    stored_file = get_object_or_404(StoredFile, id=file_id, section__slug=slug)
-    section = stored_file.section
-
-    if section.is_expired():
-        raise Http404("Section expired")
-
-    content_type, _ = mimetypes.guess_type(stored_file.original_name or stored_file.file.name)
-    if not content_type or not content_type.startswith("image/"):
-        raise Http404("Not an image")
-
-    resp = FileResponse(stored_file.file.open("rb"), content_type=content_type)
-    resp["Content-Disposition"] = f'inline; filename="{stored_file.original_name}"'
-    return resp
-
-def download_file(request, slug, file_id):
-    stored_file = get_object_or_404(StoredFile, id=file_id, section__slug=slug)
-    section = stored_file.section
-
-    if section.is_expired():
-        raise Http404("Section expired")
-
-    return FileResponse(
-        stored_file.file.open("rb"),
-        as_attachment=True,
-        filename=stored_file.original_name,
+    stored_file = get_object_or_404(
+        StoredFile.objects.select_related("section"), id=file_id, section__slug=slug,
     )
+    if stored_file.section.is_expired():
+        raise Http404("Section expired")
+
+    prepare_file_preview(stored_file, read_text=False)
+    if not stored_file.is_previewable:
+        raise Http404("Preview unavailable")
+    mime, _ = mimetypes.guess_type(stored_file.file.name)
+    content_type = {
+        "image": mime or "application/octet-stream",
+        "pdf": "application/pdf",
+        "text": "text/plain; charset=utf-8",
+    }[stored_file.preview_type]
+    try:
+        response = FileResponse(
+            stored_file.file.open("rb"), content_type=content_type,
+            as_attachment=False, filename=stored_file.original_name,
+        )
+    except (OSError, ValueError):
+        raise Http404("File unavailable")
+    response["X-Content-Type-Options"] = "nosniff"
+    response["Content-Security-Policy"] = "sandbox; default-src 'none'"
+    response["Cache-Control"] = "private, no-store"
+    return response
+
+
+@require_GET
+@dashboard_2fa_required
+def download_file(request, slug, file_id):
+    stored_file = get_object_or_404(
+        StoredFile.objects.select_related("section"), id=file_id, section__slug=slug,
+    )
+    if stored_file.section.is_expired():
+        raise Http404("Section expired")
+    try:
+        response = FileResponse(
+            stored_file.file.open("rb"), as_attachment=True,
+            filename=stored_file.original_name,
+        )
+    except (OSError, ValueError):
+        raise Http404("File unavailable")
+    response["Cache-Control"] = "private, no-store"
+    return response
+
 
 @dashboard_2fa_required
 def files_partial(request):
@@ -396,7 +420,7 @@ def files_partial(request):
 
     qs = StoredFile.objects.select_related("section").filter(
         section_id__in=active_sections().values("pk")
-    ).order_by("-uploaded_at")
+    ).order_by("-uploaded_at", "-pk")
 
     q_date = _parse_ddmmyyyy(q)
 
@@ -415,11 +439,39 @@ def files_partial(request):
     paginator = Paginator(qs, 20)
     page_number = request.GET.get("page") or 1
     page_obj = paginator.get_page(page_number)
+    page_obj.object_list = [prepare_file_preview(file) for file in page_obj.object_list]
+
+    def preview_page_url(number):
+        query = urlencode({"q": q, "page": number, "preview": "1"})
+        return f"{request.path}?{query}"
+
+    preview_page = {
+        "number": page_obj.number,
+        "startIndex": page_obj.start_index(),
+        "total": paginator.count,
+        "previousUrl": preview_page_url(page_obj.previous_page_number()) if page_obj.has_previous() else None,
+        "nextUrl": preview_page_url(page_obj.next_page_number()) if page_obj.has_next() else None,
+    }
+    if request.GET.get("preview") == "1":
+        preview_page["files"] = [
+            {
+                "type": file.preview_type,
+                "title": file.original_name,
+                "url": reverse("dashboard:preview_file", kwargs={"slug": file.section.slug, "file_id": file.pk}),
+                "downloadUrl": reverse("dashboard:download_file", kwargs={"slug": file.section.slug, "file_id": file.pk}),
+                "text": file.text_preview,
+            }
+            for file in page_obj.object_list
+        ]
+        response = JsonResponse(preview_page)
+        response["Cache-Control"] = "private, no-store"
+        return response
 
     return render(request, "dashboard/partials/files.html", {
         "q": q,
         "page_obj": page_obj,
         "files": page_obj.object_list,
+        "preview_page": preview_page,
     })
 
 

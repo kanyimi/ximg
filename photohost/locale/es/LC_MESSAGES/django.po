@@ -1189,3 +1189,23 @@ msgstr "No se han podido cargar los datos del panel. Inténtalo de nuevo."
 #: dashboard/statistics-interface
 msgid "Upload failed. No files were added. Please try again."
 msgstr "La carga ha fallado. No se ha añadido ningún archivo. Inténtalo de nuevo."
+
+
+#: photohostapp/preview.py templates/dashboard/partials/files.html
+msgid "Preview file"
+msgstr "Vista previa del archivo"
+
+
+#: photohostapp/preview.py templates/dashboard/partials/files.html
+msgid "Unable to load text preview."
+msgstr "No se ha podido cargar la vista previa del texto."
+
+
+#: templates/includes/text_preview_modal.html
+msgid "Loading more files..."
+msgstr "Cargando más archivos..."
+
+
+#: templates/includes/text_preview_modal.html
+msgid "Could not load more files. Please try again."
+msgstr "No se han podido cargar más archivos. Inténtalo de nuevo."

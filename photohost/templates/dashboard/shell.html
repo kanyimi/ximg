@@ -6,6 +6,7 @@
 
 {% block extra_css %}
   <link rel="stylesheet" href="{% static 'dashboard/dashboard.css' %}">
+  <link rel="stylesheet" href="{% static 'photohostapp/css/file-preview.css' %}?v=2.0.4">
 {% endblock %}
 
 {% block content %}
@@ -83,8 +84,10 @@
     </div>
   </main>
 </div>
+{% include "includes/text_preview_modal.html" %}
 {% endblock %}
 
 {% block extra_js %}
-  <script src="{% static 'dashboard/dashboard.js' %}"></script>
+  <script src="{% static 'dashboard/dashboard.js' %}?v=3.0.0"></script>
+  <script src="{% static 'photohostapp/js/file-preview.js' %}?v=2.0.4" defer></script>
 {% endblock %}

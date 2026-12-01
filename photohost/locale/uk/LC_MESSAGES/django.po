@@ -1187,3 +1187,23 @@ msgstr "Не вдалося завантажити дані панелі. Спр
 #: dashboard/statistics-interface
 msgid "Upload failed. No files were added. Please try again."
 msgstr "Завантаження не вдалося. Файли не додано. Спробуйте ще раз."
+
+
+#: photohostapp/preview.py templates/dashboard/partials/files.html
+msgid "Preview file"
+msgstr "Попередній перегляд файлу"
+
+
+#: photohostapp/preview.py templates/dashboard/partials/files.html
+msgid "Unable to load text preview."
+msgstr "Не вдалося завантажити попередній перегляд тексту."
+
+
+#: templates/includes/text_preview_modal.html
+msgid "Loading more files..."
+msgstr "Завантаження наступних файлів..."
+
+
+#: templates/includes/text_preview_modal.html
+msgid "Could not load more files. Please try again."
+msgstr "Не вдалося завантажити наступні файли. Спробуйте ще раз."

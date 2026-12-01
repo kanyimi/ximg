@@ -1,5 +1,9 @@
 {% load i18n %}
-<div class="dash-card">
+<div class="dash-card" data-preview-page
+     data-start-index="{{ preview_page.startIndex }}"
+     data-total="{{ preview_page.total }}"
+     data-previous-url="{{ preview_page.previousUrl|default:'' }}"
+     data-next-url="{{ preview_page.nextUrl|default:'' }}">
   <div class="dash-card-head">
 
     <form id="filesSearchForm" class="dash-search">
@@ -27,22 +31,28 @@
             <td>{{ f.uploaded_at|date:"d.m.Y" }}</td>
 
             <td>
-              {% with name=f.original_name|lower %}
-                {% if name|slice:"-4:" == ".png" or name|slice:"-4:" == ".jpg" or name|slice:"-5:" == ".jpeg" or name|slice:"-4:" == ".gif" or name|slice:"-5:" == ".webp" %}
-                  <a class="dash-link-small js-img-preview"
-                     href="{% url 'dashboard:preview_file' slug=f.section.slug file_id=f.id %}"
-                     data-filename="{{ f.original_name|escape }}">
-                    <i class="fa fa-eye" style="font-size:24px"></i>
-                  </a>
-                {% else %}
-                  <a class="dash-link-small"
-                     href="{% url 'photohostapp:download_file' slug=f.section.slug file_id=f.id %}"
-                     target="_blank"
-                     style="color:#227851;">
-                    <i class="fa fa-download" style="font-size:24px"></i>
-                  </a>
-                {% endif %}
-              {% endwith %}
+              <button type="button"
+                      class="dash-link-small open-file-preview"
+                      data-type="{{ f.preview_type }}"
+                      data-title="{{ f.original_name }}"
+                      data-url="{% url 'dashboard:preview_file' slug=f.section.slug file_id=f.id %}"
+                      data-download="{% url 'dashboard:download_file' slug=f.section.slug file_id=f.id %}"
+                      {% if f.is_text %}data-text="{{ f.text_preview }}"{% endif %}
+                      {% if not f.is_previewable %}hidden{% endif %}
+                      title="{% translate 'Preview file' %}"
+                      aria-label="{% translate 'Preview file' %}"
+                      style="background:none;border:none;padding:0;cursor:pointer;">
+                <i class="fa fa-eye" style="font-size:24px" aria-hidden="true"></i>
+              </button>
+              {% if not f.is_previewable %}
+                <i class="fa fa-file" aria-hidden="true"></i>
+                <a class="dash-link-small"
+                   href="{% url 'dashboard:download_file' slug=f.section.slug file_id=f.id %}"
+                   title="{% translate 'Download' %}"
+                   aria-label="{% translate 'Download' %}">
+                  <i class="fa fa-download" style="font-size:24px" aria-hidden="true"></i>
+                </a>
+              {% endif %}
             </td>
 
             <td>
@@ -96,23 +106,4 @@
       </div>
     </div>
   {% endif %}
-</div>
-
-<!-- Image Preview Modal -->
-<div id="imgPreviewModal" class="dash-img-modal" aria-hidden="true">
-  <div class="dash-img-modal__overlay" data-close="1"></div>
-
-  <div class="dash-img-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="imgPreviewTitle">
-    <div class="dash-img-modal__head">
-      <div id="imgPreviewTitle" class="dash-img-modal__title">Preview</div>
-
-      <button type="button" class="dash-img-modal__close" id="imgPreviewClose" aria-label="Close">
-        <i class="fa fa-times"></i>
-      </button>
-    </div>
-
-    <div class="dash-img-modal__body">
-      <img id="imgPreviewImg" alt="" />
-    </div>
-  </div>
 </div>

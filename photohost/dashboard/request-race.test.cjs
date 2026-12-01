@@ -18,6 +18,7 @@ const content = {
 };
 const context = {
     URL,
+    Event,
     shell: { dataset: {
         baseUrl: "/ru/dashboard/",
         loadingMessage: "loading",
@@ -26,7 +27,7 @@ const context = {
     content,
     navLinks: [],
     window: { location: { origin: "http://localhost" } },
-    document: { createElement: () => ({ setAttribute() {} }) },
+    document: { createElement: () => ({ setAttribute() {} }), dispatchEvent() {} },
     history: { pushState(state, title, url) { historyUpdates.push(url); } },
     wireDynamicForms() {},
     fetch(url) {

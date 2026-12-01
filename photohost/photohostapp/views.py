@@ -3,6 +3,7 @@ from django.http import HttpResponse, Http404, FileResponse, JsonResponse, Strea
 from django.views.decorators.http import require_http_methods, require_GET
 from .forms import SectionCreateForm, ImageUploadForm
 from .models import Section, StoredFile
+from .preview import prepare_file_preview
 from .utils import remove_exif_and_get_file
 from django.contrib import messages
 import io
@@ -255,69 +256,7 @@ def section_detail(request, slug):
             slug=section.slug
         )
 
-    image_extensions = {
-        '.jpg',
-        '.jpeg',
-        '.png',
-        '.gif',
-        '.webp',
-        '.bmp',
-        '.tiff',
-        '.avif',
-        '.ico',
-    }
-
-    files = []
-
-    for f in section.files.all():
-        name = getattr(f.file, 'name', '') or ''
-        ext = os.path.splitext(name)[1].lower()
-        mime, _ = mimetypes.guess_type(name)
-
-        # Identify file types
-        f.is_image = bool(
-            (mime and mime.startswith('image/'))
-            or ext in image_extensions
-        )
-
-        f.is_text = ext == '.txt'
-
-        f.is_pdf = (
-            ext == '.pdf'
-            or mime == 'application/pdf'
-        )
-
-        f.is_previewable = (
-            f.is_image
-            or f.is_text
-            or f.is_pdf
-        )
-
-        f.preview_type = ''
-        f.text_preview = ''
-
-        if f.is_image:
-            f.preview_type = 'image'
-
-        elif f.is_pdf:
-            f.preview_type = 'pdf'
-
-        elif f.is_text:
-            f.preview_type = 'text'
-
-            try:
-                with f.file.open("rb") as fh:
-                    content = fh.read(1024 * 1024)
-
-                    f.text_preview = content.decode(
-                        "utf-8",
-                        errors="replace"
-                    )
-
-            except (OSError, ValueError):
-                f.text_preview = "Unable to load text preview."
-
-        files.append(f)
+    files = [prepare_file_preview(file) for file in section.files.all()]
 
     return render(
         request,

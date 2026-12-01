@@ -99,6 +99,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const loadingEl = document.getElementById('filePreviewLoading');
     const errorEl = document.getElementById('filePreviewError');
+    const unsupportedEl = document.getElementById('filePreviewUnsupported');
 
     const errorMessageEl = document.getElementById(
         'filePreviewErrorMessage'
@@ -229,22 +230,21 @@ document.addEventListener('DOMContentLoaded', () => {
        7. COLLECT PREVIEWABLE FILES
        ========================================== */
 
-    const previewButtons = Array.from(
-        document.querySelectorAll('.open-file-preview')
-    );
+    let previewFiles = [];
+    let previewPage = null;
+    let pageRequest = null;
+    let previewSession = 0;
+    const pageStatus = document.getElementById('filePreviewPageStatus');
 
-    const previewFiles = previewButtons.map(button => ({
-
-        type: button.dataset.type || '',
-
-        title: button.dataset.title || '',
-
-        url: button.dataset.url || '',
-
-        downloadUrl: button.dataset.download || '',
-
-        text: button.dataset.text || ''
-    }));
+    function collectPreviewFiles(buttons) {
+        return buttons.map(button => ({
+            type: button.dataset.type || 'file',
+            title: button.dataset.title || '',
+            url: button.dataset.url || '',
+            downloadUrl: button.dataset.download || '',
+            text: button.dataset.text || ''
+        }));
+    }
 
     let currentIndex = -1;
 
@@ -498,6 +498,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         loadingEl.hidden = true;
         errorEl.hidden = true;
+        unsupportedEl.hidden = true;
 
         copyTextBtn.hidden = true;
 
@@ -556,18 +557,14 @@ document.addEventListener('DOMContentLoaded', () => {
        ========================================== */
 
     function updateNavigation() {
-
-        const total = previewFiles.length;
-
-        counterEl.textContent =
-            `${currentIndex + 1} / ${total}`;
-
-        prevBtn.disabled = currentIndex <= 0;
-
-        nextBtn.disabled = currentIndex >= total - 1;
-
+        const total = previewPage ? previewPage.total : previewFiles.length;
+        const position = (previewPage ? previewPage.startIndex : 1) + currentIndex;
+        counterEl.textContent = `${position} / ${total}`;
+        prevBtn.disabled = Boolean(pageRequest) ||
+            (currentIndex <= 0 && !previewPage?.previousUrl);
+        nextBtn.disabled = Boolean(pageRequest) ||
+            (currentIndex >= previewFiles.length - 1 && !previewPage?.nextUrl);
         prevBtn.hidden = total <= 1;
-
         nextBtn.hidden = total <= 1;
     }
 
@@ -2111,7 +2108,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             default:
 
-                showError();
+                unsupportedEl.hidden = false;
 
                 break;
         }
@@ -2164,6 +2161,10 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
+        previewSession++;
+        pageRequest?.abort();
+        pageRequest = null;
+        pageStatus.hidden = true;
         clearTimeout(resizeTimer);
 
         resetPreview();
@@ -2200,30 +2201,63 @@ document.addEventListener('DOMContentLoaded', () => {
        34. PREVIOUS AND NEXT FILE
        ========================================== */
 
-    function previousFile() {
+    async function loadPreviewPage(direction) {
+        if (pageRequest || !previewPage) return;
+        const value = direction > 0 ? previewPage.nextUrl : previewPage.previousUrl;
+        const url = getLocalResourceUrl(value);
+        if (!url) return;
 
-        if (currentIndex > 0) {
-
-            displayFile(currentIndex - 1);
-
-            if (prevBtn.disabled) {
-
-                closeBtn.focus();
+        const controller = new AbortController();
+        const session = previewSession;
+        pageRequest = controller;
+        pageStatus.textContent = modal.dataset.pageLoading;
+        pageStatus.hidden = false;
+        updateNavigation();
+        try {
+            const response = await fetch(url, {
+                credentials: 'same-origin',
+                headers: { 'X-Requested-With': 'XMLHttpRequest' },
+                signal: controller.signal
+            });
+            if (!response.ok) throw new Error('Preview page request failed');
+            const page = await response.json();
+            if (!modalIsOpen || session !== previewSession) return;
+            if (!Array.isArray(page.files) || !page.files.length) {
+                throw new Error('No files returned for preview page');
             }
+            // Replace the current batch instead of accumulating every page.
+            previewFiles = page.files;
+            previewPage = page;
+            pageRequest = null;
+            pageStatus.hidden = true;
+            displayFile(direction > 0 ? 0 : previewFiles.length - 1);
+        } catch (error) {
+            if (session !== previewSession || controller.signal.aborted) return;
+            pageStatus.textContent = modal.dataset.pageError;
+            pageStatus.hidden = false;
+        } finally {
+            if (pageRequest === controller) pageRequest = null;
+            if (modalIsOpen && session === previewSession) updateNavigation();
         }
     }
 
+    function previousFile() {
+        if (pageRequest) return;
+        if (currentIndex > 0) {
+            displayFile(currentIndex - 1);
+            if (prevBtn.disabled) closeBtn.focus();
+        } else {
+            return loadPreviewPage(-1);
+        }
+    }
 
     function nextFile() {
-
+        if (pageRequest) return;
         if (currentIndex < previewFiles.length - 1) {
-
             displayFile(currentIndex + 1);
-
-            if (nextBtn.disabled) {
-
-                closeBtn.focus();
-            }
+            if (nextBtn.disabled) closeBtn.focus();
+        } else {
+            return loadPreviewPage(1);
         }
     }
 
@@ -2232,16 +2266,33 @@ document.addEventListener('DOMContentLoaded', () => {
        35. PREVIEW TRIGGERS
        ========================================== */
 
-    previewButtons.forEach((button, index) => {
+    // Rebuild the list at click time so searches, pagination, and deleted
+    // rows cannot leave stale files or event handlers in the viewer.
+    document.addEventListener('click', event => {
+        const button = event.target.closest('.open-file-preview');
+        if (!button) return;
 
-        button.addEventListener('click', event => {
+        const buttons = Array.from(document.querySelectorAll('.open-file-preview'));
+        const index = buttons.indexOf(button);
+        if (index < 0) return;
 
-            event.preventDefault();
-
-            openModal(index);
-        });
+        event.preventDefault();
+        previewSession++;
+        pageRequest?.abort();
+        pageRequest = null;
+        pageStatus.hidden = true;
+        const container = button.closest('[data-preview-page]');
+        previewPage = container ? {
+            startIndex: Number(container.dataset.startIndex),
+            total: Number(container.dataset.total),
+            previousUrl: container.dataset.previousUrl || null,
+            nextUrl: container.dataset.nextUrl || null
+        } : null;
+        previewFiles = collectPreviewFiles(buttons);
+        openModal(index);
     });
 
+    document.addEventListener('file-preview:close', closeModal);
 
     prevBtn.addEventListener(
 

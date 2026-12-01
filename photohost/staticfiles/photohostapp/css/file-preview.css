@@ -1687,3 +1687,17 @@
         scroll-behavior: auto;
     }
 }
+
+
+/* The existing viewer also navigates unsupported dashboard files. */
+.fp-unsupported {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    min-height: 220px;
+    color: #227851;
+    font-size: 80px;
+}
+.fp-unsupported[hidden] {
+    display: none !important;
+}
