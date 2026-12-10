@@ -1701,3 +1701,31 @@
 .fp-unsupported[hidden] {
     display: none !important;
 }
+
+
+/* Keep progressive image paint visible and the zoom controls above the image. */
+.fp-overlay[data-preview-type="image"] .fp-loading {
+    inset: auto 12px 12px auto;
+    padding: 10px 14px;
+    border-radius: 10px;
+    pointer-events: none;
+}
+.fp-image { cursor: zoom-in; transform-origin: center; }
+.fp-image.is-zoomed { cursor: grab; touch-action: none; }
+.fp-image.is-dragging { cursor: grabbing; }
+.fp-image-toolbar {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 12;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    background: rgba(255, 255, 255, .96);
+    border: 1px solid var(--fp-border);
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, .1);
+}
+#imageZoomLevel { min-width: 48px; text-align: center; font-size: 14px; }

@@ -6,7 +6,7 @@
 
 {% block extra_css %}
   <link rel="stylesheet" href="{% static 'dashboard/dashboard.css' %}">
-  <link rel="stylesheet" href="{% static 'photohostapp/css/file-preview.css' %}?v=2.0.4">
+  <link rel="stylesheet" href="{% static 'photohostapp/css/file-preview.css' %}?v=2.0.5">
 {% endblock %}
 
 {% block content %}
@@ -89,5 +89,6 @@
 
 {% block extra_js %}
   <script src="{% static 'dashboard/dashboard.js' %}?v=3.0.0"></script>
-  <script src="{% static 'photohostapp/js/file-preview.js' %}?v=2.0.4" defer></script>
+    <script src="{% static 'photohostapp/js/image-zoom.js' %}?v=1.0.0" defer></script>
+  <script src="{% static 'photohostapp/js/file-preview.js' %}?v=2.0.5" defer></script>
 {% endblock %}

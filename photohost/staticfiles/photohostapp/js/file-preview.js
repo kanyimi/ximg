@@ -95,6 +95,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const typeEl = document.getElementById('filePreviewType');
 
     const imageEl = document.getElementById('filePreviewImage');
+    const imageZoom = window.createFilePreviewImageZoom?.(
+        imageEl,
+        document.getElementById('filePreviewContent'),
+        document.getElementById('imageZoomToolbar')
+    );
     const textEl = document.getElementById('filePreviewText');
 
     const loadingEl = document.getElementById('filePreviewLoading');
@@ -486,6 +491,7 @@ document.addEventListener('DOMContentLoaded', () => {
        ========================================== */
 
     function resetPreview() {
+        imageZoom?.reset();
 
         previewGeneration++;
 
@@ -589,6 +595,11 @@ document.addEventListener('DOMContentLoaded', () => {
         showLoading();
 
         imageEl.alt = file.title;
+        imageEl.loading = 'eager';
+        imageEl.fetchPriority = 'high';
+        imageEl.decoding = 'async';
+        // Let the browser paint progressive images while their data arrives.
+        imageEl.hidden = false;
 
         imageEl.onload = () => {
 
@@ -599,6 +610,7 @@ document.addEventListener('DOMContentLoaded', () => {
             hideLoading();
 
             imageEl.hidden = false;
+            imageZoom?.ready();
         };
 
         imageEl.onerror = () => {
@@ -611,6 +623,7 @@ document.addEventListener('DOMContentLoaded', () => {
         };
 
         imageEl.src = url;
+        if (imageEl.complete && imageEl.naturalWidth > 0) imageEl.onload();
     }
 
 
@@ -2603,7 +2616,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     imageEl.addEventListener('touchstart', event => {
 
-        swipeActive = event.touches.length === 1;
+        swipeActive = event.touches.length === 1 && !imageZoom?.isZoomed();
 
         if (!swipeActive) {
             return;

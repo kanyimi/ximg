@@ -1206,3 +1206,23 @@ msgstr "Загрузка следующих файлов..."
 #: templates/includes/text_preview_modal.html
 msgid "Could not load more files. Please try again."
 msgstr "Не удалось загрузить следующие файлы. Повторите попытку."
+
+
+#: templates/includes/text_preview_modal.html
+msgid "Click to zoom. Drag to move when zoomed."
+msgstr "Нажмите для масштабирования. Перетаскивайте увеличенное изображение."
+
+
+#: templates/includes/text_preview_modal.html
+msgid "Reset zoom"
+msgstr "Сбросить масштаб"
+
+
+#: templates/includes/text_preview_modal.html
+msgid "Zoom in"
+msgstr "Увеличить"
+
+
+#: templates/includes/text_preview_modal.html
+msgid "Zoom out"
+msgstr "Уменьшить"

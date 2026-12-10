@@ -1209,3 +1209,23 @@ msgstr "Cargando más archivos..."
 #: templates/includes/text_preview_modal.html
 msgid "Could not load more files. Please try again."
 msgstr "No se han podido cargar más archivos. Inténtalo de nuevo."
+
+
+#: templates/includes/text_preview_modal.html
+msgid "Click to zoom. Drag to move when zoomed."
+msgstr "Haz clic para ampliar. Arrastra para mover la imagen ampliada."
+
+
+#: templates/includes/text_preview_modal.html
+msgid "Reset zoom"
+msgstr "Restablecer zoom"
+
+
+#: templates/includes/text_preview_modal.html
+msgid "Zoom in"
+msgstr "Ampliar"
+
+
+#: templates/includes/text_preview_modal.html
+msgid "Zoom out"
+msgstr "Reducir"
