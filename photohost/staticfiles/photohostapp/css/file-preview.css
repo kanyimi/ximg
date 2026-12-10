@@ -1703,7 +1703,7 @@
 }
 
 
-/* Keep progressive image paint visible and the zoom controls above the image. */
+/* Keep progressive image paint visible; zoom controls live in the footer. */
 .fp-overlay[data-preview-type="image"] .fp-loading {
     inset: auto 12px 12px auto;
     padding: 10px 14px;
@@ -1714,18 +1714,32 @@
 .fp-image.is-zoomed { cursor: grab; touch-action: none; }
 .fp-image.is-dragging { cursor: grabbing; }
 .fp-image-toolbar {
-    position: absolute;
-    top: 12px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 12;
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 6px 10px;
-    background: rgba(255, 255, 255, .96);
+    padding: 4px 6px;
     border: 1px solid var(--fp-border);
-    border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, .1);
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+.fp-footer .fp-actions {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
 }
 #imageZoomLevel { min-width: 48px; text-align: center; font-size: 14px; }
+
+
+/* Match the footer's download and copy buttons, including readable icons. */
+.fp-image-toolbar .fp-pdf-btn {
+    background: var(--fp-primary);
+    color: #ffffff;
+    border: none;
+}
+.fp-image-toolbar .fp-pdf-btn:hover:not(:disabled) {
+    background: var(--fp-primary-hover);
+}
+.fp-image-toolbar .fp-pdf-btn:disabled {
+    background: var(--fp-primary);
+    opacity: .55;
+}
